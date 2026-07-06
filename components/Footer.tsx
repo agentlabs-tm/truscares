@@ -163,7 +163,7 @@ export default function Footer() {
           </Typography>
           <Stack direction="row" spacing={3}>
             <Link
-              href="#"
+              href="/privacy"
               underline="none"
               variant="caption"
               sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
@@ -171,7 +171,7 @@ export default function Footer() {
               Privacy
             </Link>
             <Link
-              href="#"
+              href="/terms"
               underline="none"
               variant="caption"
               sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}

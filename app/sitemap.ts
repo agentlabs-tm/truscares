@@ -14,11 +14,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/faq',
     ...SERVICES.map((s) => s.path),
   ]
+  const legalPaths = ['/privacy', '/terms']
 
-  return paths.map((path) => ({
+  const content = paths.map((path) => ({
     url: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
     lastModified,
-    changeFrequency: 'monthly',
+    changeFrequency: 'monthly' as const,
     priority: path === '/' ? 1 : 0.8,
   }))
+
+  const legal = legalPaths.map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
+    changeFrequency: 'yearly' as const,
+    priority: 0.3,
+  }))
+
+  return [...content, ...legal]
 }
