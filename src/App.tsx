@@ -15,7 +15,7 @@ import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
-import ContactFab from './components/ContactFab'
+import FloatingWhatsapp from './components/FloatingWhatsapp'
 
 const STORAGE_KEY = 'truscares-color-mode'
 
@@ -62,7 +62,7 @@ export default function App() {
           <FinalCTA />
         </main>
         <Footer />
-        <ContactFab />
+        <FloatingWhatsapp />
       </ThemeProvider>
     </ColorModeContext.Provider>
   )

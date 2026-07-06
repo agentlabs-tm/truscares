@@ -6,10 +6,10 @@
 
 // TODO: replace with the real WhatsApp business number when available.
 export const CONTACT = {
-  whatsappNumber: '', // e.g. '905000000000'
+  whatsappNumber: '+13465467291',
   email: 'hello@truscares.com',
   consultationHref: '#consultation',
-}
+};
 
 export const NAV_LINKS = [
   { label: 'Treatments', href: '#treatments' },
@@ -18,4 +18,4 @@ export const NAV_LINKS = [
   { label: 'Patient Journey', href: '#journey' },
   { label: 'Why Turkey', href: '#why-turkey' },
   { label: 'FAQ', href: '#faq' },
-]
+];

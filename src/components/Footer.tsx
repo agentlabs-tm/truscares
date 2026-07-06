@@ -1,7 +1,9 @@
 import { Box, Container, Divider, Link, Typography } from '@mui/material';
 import Stack from './ui/Stack';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 import Logo from './Logo';
+import WhatsappButton from './WhatsappButton';
+import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER } from '../config/whatsapp';
 import { CONTACT } from '../site';
 
 const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
@@ -38,6 +40,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
 
 export default function Footer() {
   const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Box
       component="footer"
@@ -107,11 +110,31 @@ export default function Footer() {
               {CONTACT.email}
             </Link>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              WhatsApp — coming soon
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Istanbul, Türkiye
             </Typography>
+            <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 600, mt: 1.5 }}>
+              Questions?
+            </Typography>
+            <WhatsappButton
+              source="footer"
+              variant="outlined"
+              size="small"
+              sx={{
+                alignSelf: 'flex-start',
+                mt: 0.5,
+                px: 1.75,
+                whiteSpace: 'nowrap',
+                borderColor: alpha(WHATSAPP_GREEN, 0.5),
+                color: isDark ? WHATSAPP_GREEN : WHATSAPP_GREEN_HOVER,
+                '& .MuiButton-startIcon': { mr: 0.75 },
+                '&:hover': {
+                  borderColor: WHATSAPP_GREEN,
+                  backgroundColor: alpha(WHATSAPP_GREEN, 0.08),
+                },
+              }}
+            >
+              Chat on WhatsApp
+            </WhatsappButton>
           </Stack>
         </Box>
 

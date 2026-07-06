@@ -7,7 +7,7 @@ import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded'
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
 import { brand } from '../theme'
-import { CONTACT } from '../site'
+import WhatsappButton from './WhatsappButton'
 
 const TRUST = [
   'Trusted Turkish clinics',
@@ -161,14 +161,14 @@ export default function Hero() {
             </Typography>
 
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.75}>
-              <Button
+              <WhatsappButton
+                source="hero"
                 variant="contained"
                 color="primary"
                 size="large"
-                href={CONTACT.consultationHref}
               >
                 Start Free Consultation
-              </Button>
+              </WhatsappButton>
               <Button
                 variant="outlined"
                 size="large"

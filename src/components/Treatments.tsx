@@ -1,12 +1,20 @@
-import { Box, Card, CardContent, Link, Typography } from '@mui/material'
+import { Box, Card, CardContent, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
 import Stack from './ui/Stack'
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
 import Diversity1RoundedIcon from '@mui/icons-material/Diversity1Rounded'
 import { Section, SectionHeading } from './Section'
 import { brand } from '../theme'
+import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER, treatmentMessage } from '../config/whatsapp'
+import WhatsappButton from './WhatsappButton'
+
+/** Stable analytics slug from a treatment title, e.g. "Hair Restoration" → "hair-restoration". */
+const slugify = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
 
 // Elegant line icons only — no cartoon glyphs.
 import DentalOutlinedIcon from '@mui/icons-material/CleanHandsOutlined'
@@ -76,10 +84,11 @@ function TreatmentCard({ t }: { t: Treatment }) {
             ? '0 24px 50px rgba(0,0,0,.5)'
             : '0 24px 50px rgba(32,18,91,.12)',
         },
-        '&:hover .tc-arrow': { transform: 'translateX(4px)' },
       }}
     >
-      <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
+      <CardContent
+        sx={{ p: { xs: 3, md: 3.5 }, height: '100%', display: 'flex', flexDirection: 'column' }}
+      >
         <Box
           sx={{
             width: 54,
@@ -100,7 +109,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
           {t.desc}
         </Typography>
-        <Stack spacing={1} sx={{ mb: 2.5 }}>
+        <Stack spacing={1} sx={{ mb: 3 }}>
           {t.points.map((p) => (
             <Stack key={p} direction="row" spacing={1} alignItems="center">
               <CheckRoundedIcon sx={{ fontSize: 16, color: 'success.main' }} />
@@ -108,24 +117,23 @@ function TreatmentCard({ t }: { t: Treatment }) {
             </Stack>
           ))}
         </Stack>
-        <Link
-          href="#consultation"
-          underline="none"
+        <WhatsappButton
+          source={`treatment-${slugify(t.title)}`}
+          message={treatmentMessage(t.title)}
+          variant="outlined"
+          fullWidth
           sx={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 0.5,
-            fontWeight: 650,
-            fontSize: '.9rem',
-            color: 'secondary.main',
+            mt: 'auto',
+            borderColor: alpha(WHATSAPP_GREEN, isDark ? 0.55 : 0.45),
+            color: WHATSAPP_GREEN_HOVER,
+            '&:hover': {
+              borderColor: WHATSAPP_GREEN,
+              backgroundColor: alpha(WHATSAPP_GREEN, isDark ? 0.14 : 0.08),
+            },
           }}
         >
-          Learn more
-          <ArrowForwardRoundedIcon
-            className="tc-arrow"
-            sx={{ fontSize: 17, transition: 'transform .2s ease' }}
-          />
-        </Link>
+          Ask About This Treatment
+        </WhatsappButton>
       </CardContent>
     </Card>
   )

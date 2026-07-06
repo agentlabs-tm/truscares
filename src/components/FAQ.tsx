@@ -11,6 +11,7 @@ import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import { Section, SectionHeading } from './Section'
 import { brand } from '../theme'
+import WhatsappButton from './WhatsappButton'
 
 const FAQS = [
   {
@@ -74,6 +75,24 @@ export default function FAQ() {
             </Accordion>
           ))}
         </Stack>
+
+        <Box
+          sx={{
+            mt: 5,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 1.75,
+            textAlign: 'center',
+          }}
+        >
+          <Typography variant="h5" component="p">
+            Still have questions?
+          </Typography>
+          <WhatsappButton source="faq" variant="contained" color="secondary" size="large">
+            Chat with our team on WhatsApp
+          </WhatsappButton>
+        </Box>
 
         <Stack
           direction="row"

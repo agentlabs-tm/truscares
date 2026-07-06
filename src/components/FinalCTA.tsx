@@ -1,9 +1,8 @@
 import { Box, Button, Container, Typography } from '@mui/material'
 import Stack from './ui/Stack'
 import { alpha, useTheme } from '@mui/material/styles'
-import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineRounded'
 import { brand } from '../theme'
-import { CONTACT } from '../site'
+import WhatsappButton from './WhatsappButton'
 
 export default function FinalCTA() {
   const theme = useTheme()
@@ -44,26 +43,25 @@ export default function FinalCTA() {
           />
           <Stack spacing={3} alignItems="center" sx={{ position: 'relative', maxWidth: 680, mx: 'auto' }}>
             <Typography variant="h2" component="h2" sx={{ color: '#fff' }}>
-              Start your healthcare journey with clarity.
+              Ready to Begin Your Healthcare Journey?
             </Typography>
             <Typography variant="subtitle1" sx={{ color: alpha('#fff', 0.85) }}>
-              Tell us what you need. We’ll help you understand your options, prepare the
-              right questions, and connect you with trusted clinics in Turkey.
+              Speak with a Truscares coordinator today. We’ll help you understand your
+              options before you travel.
             </Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.75} sx={{ mt: 1 }}>
-              <Button
+              <WhatsappButton
+                source="final-cta"
                 variant="contained"
                 size="large"
-                href={CONTACT.consultationHref}
-                startIcon={<ChatBubbleOutlineRoundedIcon />}
                 sx={{
                   backgroundColor: '#fff',
                   color: brand.purple,
                   '&:hover': { backgroundColor: alpha('#fff', 0.9) },
                 }}
               >
-                Start Free Consultation
-              </Button>
+                Chat on WhatsApp
+              </WhatsappButton>
               <Button
                 variant="outlined"
                 size="large"
