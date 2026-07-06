@@ -55,7 +55,7 @@ export default function ClinicExperience() {
             p: { xs: 4, md: 5 },
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'flex-end',
+            justifyContent: 'center',
             border: `1px solid ${theme.palette.divider}`,
             background: isDark
               ? `linear-gradient(155deg, #1A1F38 0%, #0E1122 100%)`

@@ -1,15 +1,15 @@
-import { Box, Button, Typography } from '@mui/material'
-import Stack from './ui/Stack'
-import { alpha, useTheme } from '@mui/material/styles'
-import { Section, SectionHeading } from './Section'
-import { brand } from '../theme'
-import { CONTACT } from '../site'
+import { Box, Button, Typography } from '@mui/material';
+import Stack from './ui/Stack';
+import { alpha, useTheme } from '@mui/material/styles';
+import { Section, SectionHeading } from './Section';
+import { brand } from '../theme';
+import { CONTACT } from '../site';
 
 const STEPS = [
   {
     n: '01',
     title: 'Share your health goal',
-    desc: 'Tell us what you are looking for. No commitment — just a clear starting point.',
+    desc: 'Tell us what you are looking for. No commitment - just a clear starting point.',
   },
   {
     n: '02',
@@ -36,11 +36,11 @@ const STEPS = [
     title: 'Continue aftercare remotely',
     desc: 'Follow-up guidance and clinic contact continue once you are back home.',
   },
-]
+];
 
 export default function HowItWorks() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Section id="how-it-works" tinted>
       <SectionHeading
@@ -61,8 +61,11 @@ export default function HowItWorks() {
             key={s.n}
             sx={{
               position: 'relative',
-              p: { xs: 3, md: 3.5 },
-              borderRadius: 6,
+              display: 'flex',
+              flexDirection: 'column',
+              height: '100%',
+              p: { xs: 3.5, md: 4 },
+              borderRadius: '24px',
               backgroundColor: 'background.paper',
               border: `1px solid ${theme.palette.divider}`,
               transition: 'transform .28s ease, border-color .28s ease',
@@ -94,10 +97,17 @@ export default function HowItWorks() {
                 }}
               />
             </Stack>
-            <Typography variant="h4" component="h3" sx={{ mb: 1 }}>
+            <Typography
+              variant="h4"
+              component="h3"
+              sx={{ mb: 1, overflowWrap: 'anywhere' }}
+            >
               {s.title}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            <Typography
+              variant="body2"
+              sx={{ color: 'text.secondary', overflowWrap: 'anywhere' }}
+            >
               {s.desc}
             </Typography>
           </Box>
@@ -110,5 +120,5 @@ export default function HowItWorks() {
         </Button>
       </Stack>
     </Section>
-  )
+  );
 }
