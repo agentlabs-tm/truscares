@@ -1,0 +1,161 @@
+import { Box, Container, Divider, Link, Typography } from '@mui/material';
+import Stack from './ui/Stack';
+import { useTheme } from '@mui/material/styles';
+import Logo from './Logo';
+import { CONTACT } from '../site';
+
+const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
+  {
+    heading: 'Treatments',
+    links: [
+      { label: 'Dental & Smile Design', href: '#treatments' },
+      { label: 'Orthodontics', href: '#treatments' },
+      { label: 'Hair Restoration', href: '#treatments' },
+      { label: 'Health Checkups', href: '#treatments' },
+      { label: 'Surgical Treatments', href: '#treatments' },
+    ],
+  },
+  {
+    heading: 'Patient Journey',
+    links: [
+      { label: 'How It Works', href: '#how-it-works' },
+      { label: 'Before Arrival', href: '#journey' },
+      { label: 'During Your Visit', href: '#journey' },
+      { label: 'Aftercare', href: '#journey' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'Why Truscares', href: '#why-truscares' },
+      { label: 'Clinics', href: '#clinics' },
+      { label: 'Why Turkey', href: '#why-turkey' },
+      { label: 'Patient Voices', href: '#stories' },
+    ],
+  },
+];
+
+export default function Footer() {
+  const theme = useTheme();
+  return (
+    <Box
+      component="footer"
+      sx={{
+        backgroundColor: 'background.default',
+        borderTop: `1px solid ${theme.palette.divider}`,
+        pt: { xs: 7, md: 9 },
+        pb: 5,
+      }}
+    >
+      <Container>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1.4fr 1fr', md: '1.6fr repeat(4, 1fr)' },
+            gap: { xs: 5, md: 4 },
+          }}
+        >
+          {/* Brand column */}
+          <Box>
+            <Logo />
+            <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, maxWidth: 300 }}>
+              Truscares connects international patients with carefully selected clinics in Turkey -
+              with guidance before, during, and after care.
+            </Typography>
+          </Box>
+
+          {COLUMNS.map((col) => (
+            <Stack key={col.heading} spacing={1.25}>
+              <Typography
+                variant="overline"
+                sx={{ color: 'text.primary', mb: 0.5, letterSpacing: '0.08em' }}
+              >
+                {col.heading}
+              </Typography>
+              {col.links.map((l) => (
+                <Link
+                  key={l.label}
+                  href={l.href}
+                  underline="none"
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                    '&:hover': { color: 'secondary.main' },
+                  }}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </Stack>
+          ))}
+
+          {/* Contact column */}
+          <Stack spacing={1.25}>
+            <Typography
+              variant="overline"
+              sx={{ color: 'text.primary', mb: 0.5, letterSpacing: '0.08em' }}
+            >
+              Contact
+            </Typography>
+            <Link
+              href={`mailto:${CONTACT.email}`}
+              underline="none"
+              variant="body2"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              {CONTACT.email}
+            </Link>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              WhatsApp — coming soon
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              Istanbul, Türkiye
+            </Typography>
+          </Stack>
+        </Box>
+
+        <Divider sx={{ my: { xs: 4, md: 5 } }} />
+
+        <Typography
+          variant="caption"
+          sx={{ display: 'block', color: 'text.secondary', maxWidth: 900, mb: 3 }}
+        >
+          Truscares is a healthcare coordination and patient guidance platform. Final diagnosis,
+          treatment recommendations, and medical decisions are made by licensed healthcare
+          providers. Information on this website is for general guidance only and does not replace
+          consultation with a licensed medical professional.
+        </Typography>
+
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={1.5}
+          justifyContent="space-between"
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
+        >
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            © {2026} Truscares. All rights reserved.
+          </Typography>
+          <Stack direction="row" spacing={3}>
+            <Link
+              href="#"
+              underline="none"
+              variant="caption"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              Privacy
+            </Link>
+            <Link
+              href="#"
+              underline="none"
+              variant="caption"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              Terms
+            </Link>
+          </Stack>
+        </Stack>
+      </Container>
+    </Box>
+  );
+}
