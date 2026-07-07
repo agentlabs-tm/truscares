@@ -2,6 +2,7 @@
 
 import { Box, Container, Divider, Link, Typography } from '@mui/material';
 import Stack from './ui/Stack';
+import AppLink from './ui/AppLink';
 import { alpha, useTheme } from '@mui/material/styles';
 import Logo from './Logo';
 import WhatsappButton from './WhatsappButton';
@@ -35,7 +36,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: 'Why Truscares', href: '/#why-truscares' },
       { label: 'Clinics', href: '/#clinics' },
       { label: 'Why Turkey', href: '/why-turkey' },
-      { label: 'Patient Voices', href: '/#stories' },
+      { label: 'FAQ', href: '/faq' },
     ],
   },
 ];
@@ -79,7 +80,7 @@ export default function Footer() {
                 {col.heading}
               </Typography>
               {col.links.map((l) => (
-                <Link
+                <AppLink
                   key={l.label}
                   href={l.href}
                   underline="none"
@@ -90,7 +91,7 @@ export default function Footer() {
                   }}
                 >
                   {l.label}
-                </Link>
+                </AppLink>
               ))}
             </Stack>
           ))}
@@ -162,22 +163,22 @@ export default function Footer() {
             © {2026} Truscares. All rights reserved.
           </Typography>
           <Stack direction="row" spacing={3}>
-            <Link
+            <AppLink
               href="/privacy"
               underline="none"
               variant="caption"
               sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
             >
               Privacy
-            </Link>
-            <Link
+            </AppLink>
+            <AppLink
               href="/terms"
               underline="none"
               variant="caption"
               sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
             >
               Terms
-            </Link>
+            </AppLink>
           </Stack>
         </Stack>
       </Container>

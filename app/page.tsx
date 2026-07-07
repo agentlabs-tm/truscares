@@ -7,7 +7,6 @@ import HowItWorks from '@/components/HowItWorks'
 import ClinicExperience from '@/components/ClinicExperience'
 import PatientJourney from '@/components/PatientJourney'
 import WhyTurkey from '@/components/WhyTurkey'
-import Testimonials from '@/components/Testimonials'
 import FAQ from '@/components/FAQ'
 import FinalCTA from '@/components/FinalCTA'
 import Footer from '@/components/Footer'
@@ -28,7 +27,6 @@ export default function Home() {
         <ClinicExperience />
         <PatientJourney />
         <WhyTurkey />
-        <Testimonials />
         <FAQ />
         <FinalCTA />
       </main>

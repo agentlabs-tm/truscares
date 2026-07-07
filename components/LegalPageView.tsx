@@ -1,8 +1,9 @@
 'use client'
 
-import { Box, Container, Link as MuiLink, Typography } from '@mui/material'
+import { Box, Container, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
 import Stack from './ui/Stack'
+import AppLink from './ui/AppLink'
 import type { ReactNode } from 'react'
 
 /**
@@ -42,9 +43,9 @@ export default function LegalPageView({
             alignItems="center"
             sx={{ mb: 3, color: 'text.secondary', fontSize: '.85rem', flexWrap: 'wrap' }}
           >
-            <MuiLink href="/" underline="hover" color="inherit">
+            <AppLink href="/" underline="hover" color="inherit">
               Home
-            </MuiLink>
+            </AppLink>
             <Box component="span" aria-hidden>
               /
             </Box>

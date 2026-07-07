@@ -1,11 +1,13 @@
 'use client'
 
-import { Box, Button, Card, CardContent, Container, Link as MuiLink, Typography } from '@mui/material'
+import { Box, Button, Card, CardContent, Container, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
+import NextLink from 'next/link'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
 import Stack from './ui/Stack'
-import { Section, SectionHeading } from './Section'
+import AppLink from './ui/AppLink'
+import { Section, SectionHeading, eyebrowColor } from './Section'
 import WhatsappButton from './WhatsappButton'
 import MedicalDisclaimer from './MedicalDisclaimer'
 import { brand } from '@/lib/theme'
@@ -43,15 +45,15 @@ export default function ServicePageView({ service }: { service: ServiceContent }
             alignItems="center"
             sx={{ mb: 3, color: 'text.secondary', fontSize: '.85rem', flexWrap: 'wrap' }}
           >
-            <MuiLink href="/" underline="hover" color="inherit">
+            <AppLink href="/" underline="hover" color="inherit">
               Home
-            </MuiLink>
+            </AppLink>
             <Box component="span" aria-hidden>
               /
             </Box>
-            <MuiLink href="/treatments" underline="hover" color="inherit">
+            <AppLink href="/treatments" underline="hover" color="inherit">
               Treatments
-            </MuiLink>
+            </AppLink>
             <Box component="span" aria-hidden>
               /
             </Box>
@@ -60,7 +62,7 @@ export default function ServicePageView({ service }: { service: ServiceContent }
             </Box>
           </Stack>
 
-          <Typography variant="overline" sx={{ color: 'secondary.main', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: eyebrowColor, display: 'block' }}>
             Treatments in Turkey
           </Typography>
           <Typography
@@ -93,6 +95,7 @@ export default function ServicePageView({ service }: { service: ServiceContent }
             <Button
               variant="outlined"
               size="large"
+              component={NextLink}
               href="/#consultation"
               sx={{
                 borderColor: alpha(theme.palette.text.primary, 0.2),
@@ -174,7 +177,7 @@ export default function ServicePageView({ service }: { service: ServiceContent }
           }}
         >
           {related.map((s) => (
-            <MuiLink
+            <AppLink
               key={s.path}
               href={s.path}
               underline="none"
@@ -204,7 +207,7 @@ export default function ServicePageView({ service }: { service: ServiceContent }
                 </Typography>
               </Box>
               <ArrowForwardRoundedIcon sx={{ color: 'secondary.main', flexShrink: 0 }} />
-            </MuiLink>
+            </AppLink>
           ))}
         </Box>
 

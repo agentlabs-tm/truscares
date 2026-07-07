@@ -2,8 +2,10 @@
 
 import { Box, Button, Container, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
+import NextLink from 'next/link'
 import Stack from './ui/Stack'
 import WhatsappButton from './WhatsappButton'
+import { eyebrowColor } from './Section'
 import type { WhatsappSource } from '@/lib/utils/whatsapp'
 
 /**
@@ -36,7 +38,7 @@ export default function PageHero({
     >
       <Container>
         {eyebrow && (
-          <Typography variant="overline" sx={{ color: 'secondary.main', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: eyebrowColor, display: 'block' }}>
             {eyebrow}
           </Typography>
         )}
@@ -63,6 +65,7 @@ export default function PageHero({
           <Button
             variant="outlined"
             size="large"
+            component={NextLink}
             href="/treatments"
             sx={{
               borderColor: alpha(theme.palette.text.primary, 0.2),

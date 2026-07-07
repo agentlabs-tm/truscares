@@ -1,6 +1,7 @@
 'use client'
 
 import { useContext, useEffect, useState } from 'react'
+import NextLink from 'next/link'
 import Stack from './ui/Stack'
 import {
   AppBar,
@@ -71,6 +72,7 @@ export default function Navbar() {
               {NAV_LINKS.map((link) => (
                 <Button
                   key={link.href}
+                  component={NextLink}
                   href={link.href}
                   sx={{
                     color: 'text.secondary',
@@ -104,6 +106,7 @@ export default function Navbar() {
             <Button
               variant="contained"
               color="primary"
+              component={NextLink}
               href={CONTACT.consultationHref}
               sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
             >
@@ -148,6 +151,7 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => (
             <Button
               key={link.href}
+              component={NextLink}
               href={link.href}
               onClick={() => setOpen(false)}
               fullWidth
@@ -169,6 +173,7 @@ export default function Navbar() {
           color="primary"
           size="large"
           fullWidth
+          component={NextLink}
           href={CONTACT.consultationHref}
           onClick={() => setOpen(false)}
           sx={{ mt: 3 }}

@@ -1,9 +1,10 @@
 'use client'
 
-import { Box, Card, CardContent, Link as MuiLink, Typography } from '@mui/material'
+import { Box, Card, CardContent, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
 import Stack from './ui/Stack'
+import AppLink from './ui/AppLink'
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import Diversity1RoundedIcon from '@mui/icons-material/Diversity1Rounded'
@@ -145,7 +146,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
             Ask About This Treatment
           </WhatsappButton>
           {t.route && (
-            <MuiLink
+            <AppLink
               href={t.route}
               underline="none"
               sx={{
@@ -161,7 +162,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
             >
               Explore {t.title} in Turkey
               <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
-            </MuiLink>
+            </AppLink>
           )}
         </Box>
       </CardContent>

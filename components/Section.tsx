@@ -1,7 +1,13 @@
 'use client'
 
 import { Box, Container, Stack, Typography } from '@mui/material'
+import type { Theme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
+import { brand } from '@/lib/theme'
+
+/** Contrast-safe gold for small eyebrow text: deep amber on light, bright on dark. */
+export const eyebrowColor = (theme: Theme) =>
+  theme.palette.mode === 'dark' ? theme.palette.secondary.main : brand.goldText
 
 interface SectionProps {
   id?: string
@@ -58,7 +64,7 @@ export function SectionHeading({
       {eyebrow && (
         <Typography
           variant="overline"
-          sx={{ color: 'secondary.main', display: 'block' }}
+          sx={{ color: eyebrowColor, display: 'block' }}
         >
           {eyebrow}
         </Typography>

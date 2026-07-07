@@ -3,6 +3,7 @@
 import { Box, Button, Container, Typography } from '@mui/material'
 import Stack from './ui/Stack'
 import { alpha, useTheme } from '@mui/material/styles'
+import NextLink from 'next/link'
 import { brand } from '@/lib/theme'
 import WhatsappButton from './WhatsappButton'
 
@@ -67,7 +68,8 @@ export default function FinalCTA() {
               <Button
                 variant="outlined"
                 size="large"
-                href="#treatments"
+                component={NextLink}
+                href="/treatments"
                 sx={{
                   borderColor: alpha('#fff', 0.5),
                   color: '#fff',

@@ -2,6 +2,7 @@
 
 import { Box, useTheme } from '@mui/material'
 import Image from 'next/image'
+import NextLink from 'next/link'
 
 /**
  * Official Truscares horizontal logo lockup (emblem + wordmark).
@@ -25,7 +26,7 @@ export default function Logo({ compact = false }: { compact?: boolean }) {
 
   return (
     <Box
-      component="a"
+      component={NextLink}
       href="/"
       aria-label="Truscares home"
       sx={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}

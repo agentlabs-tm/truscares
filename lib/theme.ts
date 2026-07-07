@@ -15,6 +15,9 @@ export const brand = {
   gold: '#D19311',
   goldSoft: '#F2B23C',
   goldTint: '#FBF1DA',
+  // Deeper amber used ONLY for small gold text on light surfaces — meets WCAG AA
+  // (~4.9:1 on white); the bright gold above stays for buttons/icons/decoration.
+  goldText: '#9A6A0C',
   green: '#2FA37C',
 }
 
@@ -108,6 +111,14 @@ export const getTheme = (mode: 'light' | 'dark') => {
           '::selection': {
             background: alpha(brand.gold, 0.22),
           },
+          // Visible keyboard-focus ring for interactive elements (mouse clicks
+          // are unaffected — :focus-visible only triggers for keyboard/AT).
+          'a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible, .MuiButtonBase-root:focus-visible, .MuiInputBase-root:focus-visible':
+            {
+              outline: `2px solid ${palette.primary.main}`,
+              outlineOffset: 2,
+              borderRadius: 6,
+            },
           '*::-webkit-scrollbar': { width: 10, height: 10 },
           '*::-webkit-scrollbar-thumb': {
             backgroundColor: alpha(isLight ? '#20125B' : '#FFFFFF', 0.18),

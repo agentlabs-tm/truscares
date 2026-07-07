@@ -8,7 +8,7 @@
 export const CONTACT = {
   whatsappNumber: '+13465467291',
   email: 'hello@truscares.com',
-  consultationHref: '#consultation',
+  consultationHref: '/#consultation',
 };
 
 // Root-relative hrefs (leading "/") so the nav works from any route, not just
