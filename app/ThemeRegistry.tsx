@@ -1,12 +1,12 @@
-'use client'
+'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ThemeProvider, CssBaseline } from '@mui/material'
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter'
-import { getTheme } from '@/lib/theme'
-import { ColorModeContext } from '@/lib/ColorModeContext'
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { ThemeProvider, CssBaseline } from '@mui/material';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
+import { getTheme } from '@/lib/theme';
+import { ColorModeContext } from '@/lib/ColorModeContext';
 
-const STORAGE_KEY = 'truscares-color-mode'
+const STORAGE_KEY = 'truscares-color-mode';
 
 /**
  * Client-side MUI/Emotion provider for the App Router.
@@ -18,41 +18,41 @@ const STORAGE_KEY = 'truscares-color-mode'
  * browser chrome/background does not flash.
  */
 export default function ThemeRegistry({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<'light' | 'dark'>('light')
+  const [mode, setMode] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = localStorage.getItem(STORAGE_KEY);
     const initial =
       stored === 'light' || stored === 'dark'
         ? stored
         : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
-    setMode(initial)
-  }, [])
+        ? 'dark'
+        : 'light';
+    setMode(initial);
+  }, []);
 
   useEffect(() => {
-    document.documentElement.style.colorScheme = mode
-  }, [mode])
+    document.documentElement.style.colorScheme = mode;
+  }, [mode]);
 
   const colorMode = useMemo(
     () => ({
       mode,
       toggle: () =>
         setMode((m) => {
-          const next = m === 'light' ? 'dark' : 'light'
+          const next = m === 'light' ? 'dark' : 'light';
           try {
-            localStorage.setItem(STORAGE_KEY, next)
+            localStorage.setItem(STORAGE_KEY, next);
           } catch {
-            /* storage unavailable — ignore */
+            /* storage unavailable - ignore */
           }
-          return next
+          return next;
         }),
     }),
-    [mode],
-  )
+    [mode]
+  );
 
-  const theme = useMemo(() => getTheme(mode), [mode])
+  const theme = useMemo(() => getTheme(mode), [mode]);
 
   return (
     <AppRouterCacheProvider options={{ key: 'mui' }}>
@@ -63,5 +63,5 @@ export default function ThemeRegistry({ children }: { children: ReactNode }) {
         </ThemeProvider>
       </ColorModeContext.Provider>
     </AppRouterCacheProvider>
-  )
+  );
 }

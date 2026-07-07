@@ -1,16 +1,16 @@
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import FinalCTA from '@/components/FinalCTA'
-import FloatingWhatsapp from '@/components/FloatingWhatsapp'
-import PageHero from '@/components/PageHero'
-import Treatments from '@/components/Treatments'
-import { pageMetadata } from '@/lib/seo'
+import type { Metadata } from 'next';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import FinalCTA from '@/components/FinalCTA';
+import FloatingWhatsapp from '@/components/FloatingWhatsapp';
+import PageHero from '@/components/PageHero';
+import Treatments from '@/components/Treatments';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Treatments in Turkey | Dental, Hair, Checkups & Surgery | Truscares',
   description:
-    'Explore healthcare and treatment options in Turkey for international patients — dental care, orthodontics, hair restoration, health checkups, and surgical treatments with Truscares.',
+    'Explore healthcare and treatment options in Turkey for international patients - dental care, orthodontics, hair restoration, health checkups, and surgical treatments with Truscares.',
   path: '/treatments',
   keywords: [
     'treatments Turkey',
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
     'dental hair checkup surgery Turkey',
     'healthcare services Turkey international patients',
   ],
-})
+});
 
 export default function TreatmentsPage() {
   return (
@@ -40,5 +40,5 @@ export default function TreatmentsPage() {
       <Footer />
       <FloatingWhatsapp />
     </>
-  )
+  );
 }

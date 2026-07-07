@@ -1,21 +1,22 @@
-'use client'
+'use client';
 
-import { Box, Card, CardContent, Chip, Typography } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import type { ReactNode } from 'react'
-import Stack from './ui/Stack'
-import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded'
-import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined'
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded'
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
-import { Section, SectionHeading } from './Section'
-import { brand } from '@/lib/theme'
+import { Box, Card, CardContent, Chip, Typography } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+import Stack from './ui/Stack';
+import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
+import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
+import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import { Section, SectionHeading } from './Section';
+import FeatureImage from './FeatureImage';
+import { brand } from '@/lib/theme';
 
 interface Phase {
-  icon: ReactNode
-  tag: string
-  title: string
-  items: string[]
+  icon: ReactNode;
+  tag: string;
+  title: string;
+  items: string[];
 }
 
 const PHASES: Phase[] = [
@@ -42,17 +43,24 @@ const PHASES: Phase[] = [
     title: 'Supported back home',
     items: ['Recovery instructions', 'Follow-up support', 'Long-term care guidance'],
   },
-]
+];
 
 export default function PatientJourney() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Section id="journey" tinted>
       <SectionHeading
         eyebrow="Patient Journey"
         title="Supported before, during, and after your trip"
-        subtitle="Every stage is planned so you feel prepared and cared for — from the first message to your recovery at home."
+        subtitle="Every stage is planned so you feel prepared and cared for - from the first message to your recovery at home."
+      />
+
+      <FeatureImage
+        src="/content-img/PatientJourneyCardsC3.png"
+        alt="A patient's journey to Turkey: online consultation before arrival, coordinated care during the visit, and follow-up support back home"
+        sizes="(max-width: 1200px) 100vw, 1152px"
+        sx={{ mb: { xs: 4, md: 6 } }}
       />
 
       <Box
@@ -73,7 +81,12 @@ export default function PatientJourney() {
             }}
           >
             <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
-              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2.5 }}>
+              <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                sx={{ mb: 2.5 }}
+              >
                 <Box
                   sx={{
                     width: 52,
@@ -118,5 +131,5 @@ export default function PatientJourney() {
         ))}
       </Box>
     </Section>
-  )
+  );
 }

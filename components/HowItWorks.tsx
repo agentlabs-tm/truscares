@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { Box, Button, Typography } from '@mui/material';
 import Stack from './ui/Stack';
@@ -48,7 +48,7 @@ export default function HowItWorks() {
       <SectionHeading
         eyebrow="How It Works"
         title="How Truscares Supports Your Treatment Journey"
-        subtitle="Six clear steps — a simple, guided path from your first question to care, designed so you always know what comes next."
+        subtitle="Six clear steps - a simple, guided path from your first question to care, designed so you always know what comes next."
       />
 
       <Box
@@ -99,17 +99,10 @@ export default function HowItWorks() {
                 }}
               />
             </Stack>
-            <Typography
-              variant="h4"
-              component="h3"
-              sx={{ mb: 1, overflowWrap: 'anywhere' }}
-            >
+            <Typography variant="h4" component="h3" sx={{ mb: 1, overflowWrap: 'anywhere' }}>
               {s.title}
             </Typography>
-            <Typography
-              variant="body2"
-              sx={{ color: 'text.secondary', overflowWrap: 'anywhere' }}
-            >
+            <Typography variant="body2" sx={{ color: 'text.secondary', overflowWrap: 'anywhere' }}>
               {s.desc}
             </Typography>
           </Box>

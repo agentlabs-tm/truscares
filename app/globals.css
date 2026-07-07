@@ -1,4 +1,4 @@
-/* Minimal base — MUI CssBaseline handles the rest. */
+/* Minimal base - MUI CssBaseline handles the rest. */
 * {
   box-sizing: border-box;
 }
@@ -11,11 +11,11 @@ body {
 }
 
 body {
-  font-family: var(--font-inter), 'Inter', 'SF Pro Display', -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  font-family: var(--font-inter), 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, system-ui, sans-serif;
 }
 
-/* Accessible skip link — visible on keyboard focus. */
+/* Accessible skip link - visible on keyboard focus. */
 .skip-link {
   position: absolute;
   left: -9999px;

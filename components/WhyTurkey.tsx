@@ -8,6 +8,7 @@ import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined'
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined'
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined'
 import { Section, SectionHeading } from './Section'
+import FeatureImage from './FeatureImage'
 import { brand } from '@/lib/theme'
 
 const REASONS: { icon: ReactNode; title: string; desc: string }[] = [
@@ -42,6 +43,13 @@ export default function WhyTurkey() {
         eyebrow="Why Turkey"
         title="Why Patients Choose Turkey for Healthcare"
         subtitle="Turkey has become one of the world’s leading destinations for healthcare travel because of its experienced medical professionals, modern private clinics, competitive pricing, and strong international patient infrastructure."
+      />
+      <FeatureImage
+        src="/content-img/WhyTurkey.png"
+        alt="Turkey as a leading destination for international healthcare travel"
+        ratio={{ xs: '16 / 10', md: '21 / 9' }}
+        sizes="(max-width: 1200px) 100vw, 1152px"
+        sx={{ mb: { xs: 4, md: 6 } }}
       />
       <Box
         sx={{

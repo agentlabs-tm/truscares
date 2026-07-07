@@ -11,7 +11,7 @@ import { CONTACT } from '../site';
 
 const WA_BASE = 'https://wa.me';
 
-/** Known click origins for analytics — extensible without breaking callers. */
+/** Known click origins for analytics - extensible without breaking callers. */
 export type WhatsappSource =
   | 'hero'
   | 'navbar'
@@ -24,7 +24,7 @@ export type WhatsappSource =
   | (string & {});
 
 export interface OpenWhatsappOptions {
-  /** Where the click originated — logged for conversion analytics. */
+  /** Where the click originated - logged for conversion analytics. */
   source: WhatsappSource;
   /** Optional context-specific message; falls back to DEFAULT_MESSAGE. */
   message?: string;
@@ -53,7 +53,7 @@ const trackWhatsappClick = (source: WhatsappSource): void => {
 
 /**
  * The single, reusable WhatsApp action: track the source, then open the chat
- * in a new tab. User-initiated only — never call this automatically.
+ * in a new tab. User-initiated only - never call this automatically.
  */
 export const openWhatsapp = ({ source, message }: OpenWhatsappOptions): void => {
   trackWhatsappClick(source);

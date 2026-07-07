@@ -1,13 +1,13 @@
-'use client'
+'use client';
 
-import { Box, Chip, Stack, Typography } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import FormatQuoteRoundedIcon from '@mui/icons-material/FormatQuoteRounded'
-import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined'
-import { Section, SectionHeading } from './Section'
-import { brand } from '@/lib/theme'
+import { Box, Chip, Stack, Typography } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+import FormatQuoteRoundedIcon from '@mui/icons-material/FormatQuoteRounded';
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import { Section, SectionHeading } from './Section';
+import { brand } from '@/lib/theme';
 
-// Intentionally no invented names or reviews — placeholders only.
+// Intentionally no invented names or reviews - placeholders only.
 const PLACEHOLDERS = [
   {
     icon: <FormatQuoteRoundedIcon />,
@@ -19,11 +19,11 @@ const PLACEHOLDERS = [
     label: 'Results gallery',
     text: 'Before / after gallery coming soon.',
   },
-]
+];
 
 export default function Testimonials() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Section id="stories" tinted>
       <SectionHeading
@@ -85,5 +85,5 @@ export default function Testimonials() {
         ))}
       </Box>
     </Section>
-  )
+  );
 }

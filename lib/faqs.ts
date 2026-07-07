@@ -1,5 +1,5 @@
 /**
- * Canonical FAQ content — consumed by the FAQ component (visible, indexable
+ * Canonical FAQ content - consumed by the FAQ component (visible, indexable
  * accordion) AND by the FAQPage JSON-LD builder, so the structured data always
  * matches the on-page text (a Google rich-result requirement).
  *
@@ -7,8 +7,8 @@
  * platform, not a clinic. No medical guarantees, no invented claims.
  */
 export interface Faq {
-  q: string
-  a: string
+  q: string;
+  a: string;
 }
 
 export const FAQS: Faq[] = [
@@ -40,4 +40,4 @@ export const FAQS: Faq[] = [
     q: 'What happens after treatment?',
     a: 'You receive recovery instructions from your clinic and continued follow-up support from Truscares. We help you stay connected with your provider for long-term care guidance once you have returned home.',
   },
-]
+];

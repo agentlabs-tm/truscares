@@ -1,40 +1,41 @@
-'use client'
+'use client';
 
-import { Box, Card, CardContent, Typography } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import type { ReactNode } from 'react'
-import Stack from './ui/Stack'
-import AppLink from './ui/AppLink'
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
-import Diversity1RoundedIcon from '@mui/icons-material/Diversity1Rounded'
-import { Section, SectionHeading } from './Section'
-import { brand } from '@/lib/theme'
-import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER, treatmentMessage } from '@/lib/config/whatsapp'
-import WhatsappButton from './WhatsappButton'
+import { Box, Card, CardContent, Typography } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+import Stack from './ui/Stack';
+import AppLink from './ui/AppLink';
+import FeatureImage from './FeatureImage';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import Diversity1RoundedIcon from '@mui/icons-material/Diversity1Rounded';
+import { Section, SectionHeading } from './Section';
+import { brand } from '@/lib/theme';
+import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER, treatmentMessage } from '@/lib/config/whatsapp';
+import WhatsappButton from './WhatsappButton';
 
 /** Stable analytics slug from a treatment title, e.g. "Hair Restoration" → "hair-restoration". */
 const slugify = (value: string): string =>
   value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
+    .replace(/(^-|-$)/g, '');
 
-// Elegant line icons only — no cartoon glyphs.
-import DentalOutlinedIcon from '@mui/icons-material/CleanHandsOutlined'
-import SentimentSatisfiedAltRoundedIcon from '@mui/icons-material/SentimentSatisfiedAltRounded'
-import ContentCutRoundedIcon from '@mui/icons-material/ContentCutRounded'
-import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined'
-import HealingRoundedIcon from '@mui/icons-material/HealingRounded'
-import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined'
+// Elegant line icons only - no cartoon glyphs.
+import DentalOutlinedIcon from '@mui/icons-material/CleanHandsOutlined';
+import SentimentSatisfiedAltRoundedIcon from '@mui/icons-material/SentimentSatisfiedAltRounded';
+import ContentCutRoundedIcon from '@mui/icons-material/ContentCutRounded';
+import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined';
+import HealingRoundedIcon from '@mui/icons-material/HealingRounded';
+import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
 
 interface Treatment {
-  icon: ReactNode
-  title: string
-  desc: string
-  points: string[]
+  icon: ReactNode;
+  title: string;
+  desc: string;
+  points: string[];
   /** Dedicated service page, when one exists. */
-  route?: string
+  route?: string;
 }
 
 const TREATMENTS: Treatment[] = [
@@ -78,12 +79,13 @@ const TREATMENTS: Treatment[] = [
     title: 'Aesthetic & Wellness Care',
     desc: 'Considered aesthetic and wellness options to support how you look and feel.',
     points: ['Skin treatments', 'Non-surgical care', 'Recovery & wellness'],
+    route: '/aesthetics',
   },
-]
+];
 
 function TreatmentCard({ t }: { t: Treatment }) {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Card
       sx={{
@@ -91,9 +93,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
         '&:hover': {
           transform: 'translateY(-6px)',
           borderColor: alpha(brand.gold, 0.5),
-          boxShadow: isDark
-            ? '0 24px 50px rgba(0,0,0,.5)'
-            : '0 24px 50px rgba(32,18,91,.12)',
+          boxShadow: isDark ? '0 24px 50px rgba(0,0,0,.5)' : '0 24px 50px rgba(32,18,91,.12)',
         },
       }}
     >
@@ -109,7 +109,10 @@ function TreatmentCard({ t }: { t: Treatment }) {
             placeItems: 'center',
             mb: 2.5,
             color: 'primary.main',
-            background: `linear-gradient(135deg, ${alpha(brand.purple, isDark ? 0.28 : 0.1)}, ${alpha(brand.gold, isDark ? 0.24 : 0.12)})`,
+            background: `linear-gradient(135deg, ${alpha(
+              brand.purple,
+              isDark ? 0.28 : 0.1
+            )}, ${alpha(brand.gold, isDark ? 0.24 : 0.12)})`,
           }}
         >
           {t.icon}
@@ -167,7 +170,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
         </Box>
       </CardContent>
     </Card>
-  )
+  );
 }
 
 export default function Treatments() {
@@ -177,6 +180,12 @@ export default function Treatments() {
         eyebrow="Treatments"
         title="Dental, Hair, Checkup, and Surgical Treatment Options"
         subtitle="From a single procedure to a complete treatment plan, we help international patients understand their options and connect with clinics in Turkey suited to their needs."
+      />
+      <FeatureImage
+        src="/content-img/TreatmentCardsX6.png"
+        alt="Dental, hair restoration, health checkup, and surgical treatment options in Turkey"
+        sizes="(max-width: 1200px) 100vw, 1152px"
+        sx={{ mb: { xs: 4, md: 6 } }}
       />
       <Box
         sx={{
@@ -203,5 +212,5 @@ export default function Treatments() {
         </Typography>
       </Stack>
     </Section>
-  )
+  );
 }

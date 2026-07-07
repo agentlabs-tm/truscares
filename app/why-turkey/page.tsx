@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Why Choose Turkey for Healthcare & Medical Travel | Truscares',
   description:
-    'Why international patients choose Turkey for healthcare travel — experienced medical professionals, modern private clinics, competitive pricing, and strong patient infrastructure.',
+    'Why international patients choose Turkey for healthcare travel - experienced medical professionals, modern private clinics, competitive pricing, and strong patient infrastructure.',
   path: '/why-turkey',
   keywords: [
     'why Turkey healthcare',

@@ -2,6 +2,7 @@
 
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
+import Image from 'next/image'
 import type { ReactNode } from 'react'
 import ApartmentRoundedIcon from '@mui/icons-material/ApartmentRounded'
 import BiotechOutlinedIcon from '@mui/icons-material/BiotechOutlined'
@@ -65,10 +66,29 @@ export default function ClinicExperience() {
             color: '#fff',
           }}
         >
+          {/* Real clinic photography */}
+          <Image
+            src="/content-img/ClinicExperience.png"
+            alt="Modern clinic interior in Turkey welcoming international patients"
+            fill
+            sizes="(max-width: 900px) 100vw, 520px"
+            style={{ objectFit: 'cover' }}
+          />
+          {/* Scrim: keeps the white heading readable over the photo */}
           <Box
             aria-hidden
             sx={{
               position: 'absolute',
+              inset: 0,
+              zIndex: 1,
+              background: `linear-gradient(155deg, ${alpha(brand.purple, 0.86)} 0%, ${alpha(brand.purple, 0.55)} 55%, ${alpha('#0E1122', 0.7)} 100%)`,
+            }}
+          />
+          <Box
+            aria-hidden
+            sx={{
+              position: 'absolute',
+              zIndex: 1,
               top: -60,
               right: -40,
               width: 240,
@@ -77,7 +97,7 @@ export default function ClinicExperience() {
               background: `radial-gradient(circle, ${alpha(brand.goldSoft, 0.5)} 0%, transparent 65%)`,
             }}
           />
-          <Stack spacing={1.5} sx={{ position: 'relative' }}>
+          <Stack spacing={1.5} sx={{ position: 'relative', zIndex: 2 }}>
             <Typography variant="overline" sx={{ color: alpha('#fff', 0.75) }}>
               The clinic experience
             </Typography>

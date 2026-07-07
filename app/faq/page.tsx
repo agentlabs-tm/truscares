@@ -1,18 +1,18 @@
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import FinalCTA from '@/components/FinalCTA'
-import FloatingWhatsapp from '@/components/FloatingWhatsapp'
-import PageHero from '@/components/PageHero'
-import FAQ from '@/components/FAQ'
-import JsonLd from '@/components/JsonLd'
-import { faqPageSchema } from '@/lib/schema'
-import { pageMetadata } from '@/lib/seo'
+import type { Metadata } from 'next';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import FinalCTA from '@/components/FinalCTA';
+import FloatingWhatsapp from '@/components/FloatingWhatsapp';
+import PageHero from '@/components/PageHero';
+import FAQ from '@/components/FAQ';
+import JsonLd from '@/components/JsonLd';
+import { faqPageSchema } from '@/lib/schema';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Frequently Asked Questions | Medical Travel to Turkey | Truscares',
   description:
-    'Answers to common questions about medical travel to Turkey with Truscares — how we help international patients, estimates before travel, choosing a clinic, and aftercare.',
+    'Answers to common questions about medical travel to Turkey with Truscares - how we help international patients, estimates before travel, choosing a clinic, and aftercare.',
   path: '/faq',
   keywords: [
     'Truscares FAQ',
@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
     'healthcare Turkey international patients',
     'medical tourism Turkey FAQ',
   ],
-})
+});
 
 export default function FaqPage() {
   return (
@@ -42,5 +42,5 @@ export default function FaqPage() {
       <FloatingWhatsapp />
       <JsonLd data={faqPageSchema()} />
     </>
-  )
+  );
 }

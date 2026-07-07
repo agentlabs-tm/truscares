@@ -24,13 +24,15 @@ export const SITE_KEYWORDS = [
   'medical travel Turkey',
 ];
 
-/** Social share image (1200x630 brand lockup already in /public). */
-export const OG_IMAGE = '/PNG/horizontal-full/truscares-horizontal-full-1200x630.png';
+/** Social share image (~1.9:1 branded lifestyle image). */
+export const OG_IMAGE = '/content-img/SocialShare-OGImage.png';
+export const OG_IMAGE_WIDTH = 1731;
+export const OG_IMAGE_HEIGHT = 909;
 
 interface PageMetaInput {
   title: string;
   description: string;
-  /** Route path beginning with "/" — used for canonical + OG url. */
+  /** Route path beginning with "/" - used for canonical + OG url. */
   path: string;
   keywords?: string[];
 }
@@ -52,7 +54,7 @@ export function pageMetadata({ title, description, path, keywords }: PageMetaInp
       siteName: SITE_NAME,
       title,
       description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: OG_IMAGE, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: SITE_NAME }],
       locale: 'en_US',
     },
     twitter: {

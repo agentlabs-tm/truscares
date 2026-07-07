@@ -1,22 +1,23 @@
-'use client'
+'use client';
 
-import { Box, Button, Chip, Container, Typography } from '@mui/material'
-import Stack from './ui/Stack'
-import { alpha, useTheme } from '@mui/material/styles'
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
-import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
-import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded'
-import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
-import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
-import { brand } from '@/lib/theme'
-import WhatsappButton from './WhatsappButton'
+import { Box, Button, Chip, Container, Typography } from '@mui/material';
+import Stack from './ui/Stack';
+import Image from 'next/image';
+import { alpha, useTheme } from '@mui/material/styles';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import FlightTakeoffRoundedIcon from '@mui/icons-material/FlightTakeoffRounded';
+import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
+import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
+import { brand } from '@/lib/theme';
+import WhatsappButton from './WhatsappButton';
 
 const TRUST = [
   'Trusted Turkish clinics',
   'Personalized treatment planning',
   'International patient support',
   'Care before and after arrival',
-]
+];
 
 function FloatCard({
   icon,
@@ -24,13 +25,13 @@ function FloatCard({
   caption,
   sx,
 }: {
-  icon: React.ReactNode
-  title: string
-  caption: string
-  sx?: object
+  icon: React.ReactNode;
+  title: string;
+  caption: string;
+  sx?: object;
 }) {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Stack
       direction="row"
@@ -41,15 +42,11 @@ function FloatCard({
         px: 2,
         py: 1.5,
         borderRadius: 3,
-        backgroundColor: isDark
-          ? alpha('#161A2E', 0.82)
-          : alpha('#FFFFFF', 0.82),
+        backgroundColor: isDark ? alpha('#161A2E', 0.82) : alpha('#FFFFFF', 0.82),
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         border: `1px solid ${theme.palette.divider}`,
-        boxShadow: isDark
-          ? '0 18px 40px rgba(0,0,0,.5)'
-          : '0 18px 40px rgba(32,18,91,.14)',
+        boxShadow: isDark ? '0 18px 40px rgba(0,0,0,.5)' : '0 18px 40px rgba(32,18,91,.14)',
         ...sx,
       }}
     >
@@ -70,17 +67,15 @@ function FloatCard({
         <Typography sx={{ fontWeight: 700, fontSize: '.92rem', lineHeight: 1.2 }}>
           {title}
         </Typography>
-        <Typography sx={{ color: 'text.secondary', fontSize: '.78rem' }}>
-          {caption}
-        </Typography>
+        <Typography sx={{ color: 'text.secondary', fontSize: '.78rem' }}>{caption}</Typography>
       </Box>
     </Stack>
-  )
+  );
 }
 
 export default function Hero() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
 
   return (
     <Box
@@ -94,7 +89,7 @@ export default function Hero() {
         backgroundColor: 'background.default',
       }}
     >
-      {/* soft ambient wash — subtle, not an AI blob */}
+      {/* soft ambient wash - subtle, not an AI blob */}
       <Box
         aria-hidden
         sx={{
@@ -104,7 +99,10 @@ export default function Hero() {
           width: 620,
           height: 620,
           borderRadius: '50%',
-          background: `radial-gradient(circle, ${alpha(brand.gold, isDark ? 0.16 : 0.14)} 0%, transparent 62%)`,
+          background: `radial-gradient(circle, ${alpha(
+            brand.gold,
+            isDark ? 0.16 : 0.14
+          )} 0%, transparent 62%)`,
           filter: 'blur(10px)',
           pointerEvents: 'none',
         }}
@@ -118,7 +116,10 @@ export default function Hero() {
           width: 560,
           height: 560,
           borderRadius: '50%',
-          background: `radial-gradient(circle, ${alpha(brand.purple, isDark ? 0.32 : 0.1)} 0%, transparent 60%)`,
+          background: `radial-gradient(circle, ${alpha(
+            brand.purple,
+            isDark ? 0.32 : 0.1
+          )} 0%, transparent 60%)`,
           pointerEvents: 'none',
         }}
       />
@@ -153,22 +154,14 @@ export default function Hero() {
                 Medical Travel in Turkey
               </Box>
             </Typography>
-            <Typography
-              variant="subtitle1"
-              sx={{ color: 'text.secondary', maxWidth: 560, mb: 4 }}
-            >
-              Truscares helps international patients connect with carefully
-              selected clinics in Turkey for dental care, hair restoration,
-              checkups, surgeries, and personalized treatment journeys.
+            <Typography variant="subtitle1" sx={{ color: 'text.secondary', maxWidth: 560, mb: 4 }}>
+              Truscares helps international patients connect with carefully selected clinics in
+              Turkey for dental care, hair restoration, checkups, surgeries, and personalized
+              treatment journeys.
             </Typography>
 
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.75}>
-              <WhatsappButton
-                source="hero"
-                variant="contained"
-                color="primary"
-                size="large"
-              >
+              <WhatsappButton source="hero" variant="contained" color="primary" size="large">
                 Start Free Consultation
               </WhatsappButton>
               <Button
@@ -213,9 +206,7 @@ export default function Hero() {
                   >
                     <CheckRoundedIcon sx={{ fontSize: 14 }} />
                   </Box>
-                  <Typography sx={{ fontSize: '.92rem', fontWeight: 550 }}>
-                    {t}
-                  </Typography>
+                  <Typography sx={{ fontSize: '.92rem', fontWeight: 550 }}>{t}</Typography>
                 </Stack>
               ))}
             </Box>
@@ -252,13 +243,13 @@ export default function Hero() {
         </Box>
       </Container>
     </Box>
-  )
+  );
 }
 
-/** Original layered card composition suggesting a modern clinic + Istanbul skyline. */
+/** Hero visual - real clinic/patient photography inside a rounded, elevated frame. */
 function HeroComposition() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
 
   return (
     <Box
@@ -268,77 +259,21 @@ function HeroComposition() {
         borderRadius: 7,
         overflow: 'hidden',
         border: `1px solid ${theme.palette.divider}`,
-        boxShadow: isDark
-          ? '0 40px 90px rgba(0,0,0,.6)'
-          : '0 40px 90px rgba(32,18,91,.18)',
+        boxShadow: isDark ? '0 40px 90px rgba(0,0,0,.6)' : '0 40px 90px rgba(32,18,91,.18)',
+        // Gradient shows behind the photo while it loads (no flash of empty space).
         background: isDark
           ? `linear-gradient(160deg, #1A1F38 0%, #0E1122 100%)`
           : `linear-gradient(160deg, ${brand.purpleTint} 0%, ${brand.goldTint} 100%)`,
       }}
     >
-      {/* stylized Istanbul skyline silhouette */}
-      <Box
-        component="svg"
-        viewBox="0 0 400 220"
-        preserveAspectRatio="xMidYMax slice"
-        aria-hidden
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          width: '100%',
-          height: '55%',
-          opacity: isDark ? 0.5 : 0.42,
-        }}
-      >
-        <path
-          d="M0 220 V150 H30 V120 Q40 100 50 120 V150 H80 V90 H110 V150 H130 L145 60 L160 150 H185 V110 Q200 88 215 110 V150 H245 V95 H275 V150 H300 V125 Q312 108 324 125 V150 H360 V135 H400 V220 Z"
-          fill={isDark ? '#8E7DF0' : brand.purple}
-          opacity="0.7"
-        />
-        {/* minaret domes */}
-        <circle cx="145" cy="52" r="9" fill={brand.gold} opacity="0.8" />
-        <circle cx="215" cy="100" r="6" fill={brand.gold} opacity="0.7" />
-      </Box>
-
-      {/* consultation "photo" plate — abstract, no stock imagery */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '10%',
-          left: '12%',
-          right: '12%',
-          height: '40%',
-          borderRadius: 4,
-          border: `1px solid ${theme.palette.divider}`,
-          backgroundColor: isDark ? alpha('#FFFFFF', 0.05) : alpha('#FFFFFF', 0.6),
-          backdropFilter: 'blur(6px)',
-          display: 'grid',
-          placeItems: 'center',
-        }}
-      >
-        <Stack alignItems="center" spacing={1}>
-          <Box
-            sx={{
-              width: 66,
-              height: 66,
-              borderRadius: '50%',
-              background: `linear-gradient(135deg, ${brand.gold}, ${brand.purpleSoft})`,
-              display: 'grid',
-              placeItems: 'center',
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: '1.4rem',
-              boxShadow: '0 10px 24px rgba(0,0,0,.2)',
-            }}
-          >
-            +
-          </Box>
-          <Typography sx={{ fontSize: '.8rem', fontWeight: 600, color: 'text.secondary' }}>
-            Doctor consultation
-          </Typography>
-        </Stack>
-      </Box>
+      <Image
+        src="/content-img/Hero.png"
+        alt="International patient consulting with a Truscares coordinator at a modern clinic in Turkey"
+        fill
+        priority
+        sizes="(max-width: 900px) 90vw, 560px"
+        style={{ objectFit: 'cover' }}
+      />
     </Box>
-  )
+  );
 }

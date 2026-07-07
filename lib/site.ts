@@ -6,13 +6,13 @@
 
 // TODO: replace with the real WhatsApp business number when available.
 export const CONTACT = {
-  whatsappNumber: '+13465467291',
+  whatsappNumber: '+13466293601',
   email: 'hello@truscares.com',
   consultationHref: '/#consultation',
 };
 
 // Root-relative hrefs (leading "/") so the nav works from any route, not just
-// the homepage — "/#treatments" scrolls the homepage section, "/faq" is a page.
+// the homepage - "/#treatments" scrolls the homepage section, "/faq" is a page.
 export const NAV_LINKS = [
   { label: 'Treatments', href: '/treatments' },
   { label: 'How It Works', href: '/#how-it-works' },

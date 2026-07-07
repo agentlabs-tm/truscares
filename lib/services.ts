@@ -3,26 +3,28 @@
  *
  * Each entry produces: a real indexable route, unique <title>/description,
  * a single H1, on-page copy, and a Service JSON-LD block. Copy is deliberately
- * conservative — Truscares coordinates care; clinics and licensed providers
+ * conservative - Truscares coordinates care; clinics and licensed providers
  * deliver it. No invented statistics, clinic names, or outcomes.
  */
 export interface ServiceContent {
   /** Route path, e.g. "/dental". */
-  path: string
+  path: string;
   /** Short label used in nav/links, e.g. "Dental & Smile Design". */
-  name: string
+  name: string;
   /** Page H1. */
-  h1: string
+  h1: string;
   /** <title> text. */
-  metaTitle: string
-  metaDescription: string
-  keywords: string[]
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
   /** schema.org Service serviceType. */
-  serviceType: string
+  serviceType: string;
+  /** Hero image (public path), 3:2 landscape. */
+  image: string;
   /** Lead paragraph(s), rendered under the H1. */
-  intro: string[]
-  /** "What this can include" — H3 cards. */
-  highlights: { title: string; desc: string }[]
+  intro: string[];
+  /** "What this can include" - H3 cards. */
+  highlights: { title: string; desc: string }[];
 }
 
 export const SERVICES: ServiceContent[] = [
@@ -32,7 +34,7 @@ export const SERVICES: ServiceContent[] = [
     h1: 'Dental Treatment in Turkey',
     metaTitle: 'Dental Treatment in Turkey | Implants, Veneers & Smile Design | Truscares',
     metaDescription:
-      'Explore dental treatment in Turkey for international patients — implants, crowns, veneers, and full smile makeovers, planned around a natural, healthy result with Truscares.',
+      'Explore dental treatment in Turkey for international patients - implants, crowns, veneers, and full smile makeovers, planned around a natural, healthy result with Truscares.',
     keywords: [
       'dental treatment Turkey',
       'dental implants Turkey',
@@ -41,15 +43,28 @@ export const SERVICES: ServiceContent[] = [
       'dentist Turkey international patients',
     ],
     serviceType: 'Dental care',
+    image: '/content-img/service-dental.png',
     intro: [
-      'Turkey is one of the most established destinations for international patients seeking dental care. Truscares helps you understand your options and connect with carefully selected clinics for restorative and cosmetic dentistry — planned around a natural, healthy, long-lasting result.',
+      'Turkey is one of the most established destinations for international patients seeking dental care. Truscares helps you understand your options and connect with carefully selected clinics for restorative and cosmetic dentistry - planned around a natural, healthy, long-lasting result.',
       'From a single crown to a full smile makeover, we help you review the proposed approach and an estimate before you travel, so you can make an informed decision with no pressure.',
     ],
     highlights: [
-      { title: 'Implants', desc: 'Single or multiple dental implants to replace missing teeth, coordinated with experienced clinics.' },
-      { title: 'Veneers & crowns', desc: 'Cosmetic and restorative options matched to a natural look and a healthy bite.' },
-      { title: 'Full smile makeovers', desc: 'Comprehensive smile design planned across multiple procedures on a clear timeline.' },
-      { title: 'Digital planning', desc: 'Imaging and digital treatment planning that inform clearer, more predictable decisions.' },
+      {
+        title: 'Implants',
+        desc: 'Single or multiple dental implants to replace missing teeth, coordinated with experienced clinics.',
+      },
+      {
+        title: 'Veneers & crowns',
+        desc: 'Cosmetic and restorative options matched to a natural look and a healthy bite.',
+      },
+      {
+        title: 'Full smile makeovers',
+        desc: 'Comprehensive smile design planned across multiple procedures on a clear timeline.',
+      },
+      {
+        title: 'Digital planning',
+        desc: 'Imaging and digital treatment planning that inform clearer, more predictable decisions.',
+      },
     ],
   },
   {
@@ -58,7 +73,7 @@ export const SERVICES: ServiceContent[] = [
     h1: 'Orthodontic Treatment in Turkey',
     metaTitle: 'Orthodontic Treatment in Turkey | Braces & Clear Aligners | Truscares',
     metaDescription:
-      'Orthodontic treatment in Turkey for international patients — clear aligners, braces, and bite correction for adults and teens, matched to your goals with Truscares.',
+      'Orthodontic treatment in Turkey for international patients - clear aligners, braces, and bite correction for adults and teens, matched to your goals with Truscares.',
     keywords: [
       'orthodontic treatment Turkey',
       'orthodontics Turkey',
@@ -67,15 +82,25 @@ export const SERVICES: ServiceContent[] = [
       'Invisalign Turkey',
     ],
     serviceType: 'Orthodontics',
+    image: '/content-img/service-orthodontics.png',
     intro: [
       'Truscares connects international patients with clinics in Turkey offering modern orthodontic care for adults and teens. We help you understand which alignment options fit your goals, timeline, and lifestyle.',
       'Because orthodontics often spans several months, we help you plan around remote check-ins and coordinated visits so treatment fits your travel.',
     ],
     highlights: [
-      { title: 'Clear aligners', desc: 'Discreet, removable alignment for suitable cases, planned with digital scans.' },
+      {
+        title: 'Clear aligners',
+        desc: 'Discreet, removable alignment for suitable cases, planned with digital scans.',
+      },
       { title: 'Braces', desc: 'Fixed appliances for more complex alignment and bite issues.' },
-      { title: 'Bite correction', desc: 'Treatment planned to improve function as well as appearance.' },
-      { title: 'Remote-friendly planning', desc: 'Coordinated scheduling designed around international patients and follow-ups.' },
+      {
+        title: 'Bite correction',
+        desc: 'Treatment planned to improve function as well as appearance.',
+      },
+      {
+        title: 'Remote-friendly planning',
+        desc: 'Coordinated scheduling designed around international patients and follow-ups.',
+      },
     ],
   },
   {
@@ -84,7 +109,7 @@ export const SERVICES: ServiceContent[] = [
     h1: 'Hair Transplant in Turkey',
     metaTitle: 'Hair Transplant in Turkey | FUE Hair Restoration | Truscares',
     metaDescription:
-      'Hair transplant in Turkey for international patients — modern FUE hair restoration focused on density and a natural hairline, coordinated end to end by Truscares.',
+      'Hair transplant in Turkey for international patients - modern FUE hair restoration focused on density and a natural hairline, coordinated end to end by Truscares.',
     keywords: [
       'hair transplant Turkey',
       'FUE hair transplant Turkey',
@@ -93,15 +118,25 @@ export const SERVICES: ServiceContent[] = [
       'beard transplant Turkey',
     ],
     serviceType: 'Hair restoration',
+    image: '/content-img/service-hair-transplant.png',
     intro: [
-      'Turkey is a globally recognized destination for hair restoration. Truscares helps you connect with clinics using modern implantation techniques focused on natural density and hairline design — with guidance before, during, and after your visit.',
+      'Turkey is a globally recognized destination for hair restoration. Truscares helps you connect with clinics using modern implantation techniques focused on natural density and hairline design - with guidance before, during, and after your visit.',
       'We help you share photos for an initial assessment and understand a realistic plan and estimate before you travel.',
     ],
     highlights: [
-      { title: 'FUE technique', desc: 'Follicular unit extraction focused on natural-looking density and minimal disruption.' },
-      { title: 'Hairline design', desc: 'A hairline planned to suit your face, age, and long-term expectations.' },
+      {
+        title: 'FUE technique',
+        desc: 'Follicular unit extraction focused on natural-looking density and minimal disruption.',
+      },
+      {
+        title: 'Hairline design',
+        desc: 'A hairline planned to suit your face, age, and long-term expectations.',
+      },
       { title: 'Beard & eyebrow', desc: 'Restoration options beyond the scalp, where suitable.' },
-      { title: 'Aftercare guidance', desc: 'Clear recovery instructions and follow-up support once you are home.' },
+      {
+        title: 'Aftercare guidance',
+        desc: 'Clear recovery instructions and follow-up support once you are home.',
+      },
     ],
   },
   {
@@ -110,7 +145,7 @@ export const SERVICES: ServiceContent[] = [
     h1: 'Full Health Checkups in Turkey',
     metaTitle: 'Full Health Checkup in Turkey | Screening & Diagnostics | Truscares',
     metaDescription:
-      'Comprehensive health checkups in Turkey for international patients — diagnostic imaging, lab panels, and specialist review to understand your health with clarity.',
+      'Comprehensive health checkups in Turkey for international patients - diagnostic imaging, lab panels, and specialist review to understand your health with clarity.',
     keywords: [
       'full health checkup Turkey',
       'health screening Turkey',
@@ -119,15 +154,25 @@ export const SERVICES: ServiceContent[] = [
       'executive health checkup Turkey',
     ],
     serviceType: 'Preventive health screening',
+    image: '/content-img/service-health-checkups.png',
     intro: [
       'A full health checkup is a clear way to understand your health. Truscares helps international patients connect with clinics and hospitals in Turkey offering comprehensive screening packages, coordinated to fit a single visit.',
       'We help you understand what a package includes and what the results mean for your next steps, alongside your own doctor at home.',
     ],
     highlights: [
-      { title: 'Diagnostic imaging', desc: 'Access to modern imaging as part of a structured screening package.' },
+      {
+        title: 'Diagnostic imaging',
+        desc: 'Access to modern imaging as part of a structured screening package.',
+      },
       { title: 'Lab panels', desc: 'Comprehensive blood work and laboratory testing.' },
-      { title: 'Specialist review', desc: 'Results reviewed by licensed specialists, with clear explanations.' },
-      { title: 'Coordinated in one visit', desc: 'Appointments scheduled efficiently around your travel dates.' },
+      {
+        title: 'Specialist review',
+        desc: 'Results reviewed by licensed specialists, with clear explanations.',
+      },
+      {
+        title: 'Coordinated in one visit',
+        desc: 'Appointments scheduled efficiently around your travel dates.',
+      },
     ],
   },
   {
@@ -136,7 +181,7 @@ export const SERVICES: ServiceContent[] = [
     h1: 'Surgical Treatment in Turkey',
     metaTitle: 'Surgical Treatment in Turkey | Hospitals & Specialists | Truscares',
     metaDescription:
-      'Planned surgical treatment in Turkey for international patients — coordination with hospitals and specialists for reconstructive, general, and specialty procedures via Truscares.',
+      'Planned surgical treatment in Turkey for international patients - coordination with hospitals and specialists for reconstructive, general, and specialty procedures via Truscares.',
     keywords: [
       'surgery Turkey',
       'surgical treatment Turkey',
@@ -145,18 +190,67 @@ export const SERVICES: ServiceContent[] = [
       'specialist surgery Turkey',
     ],
     serviceType: 'Surgical care coordination',
+    image: '/content-img/service-surgery.png',
     intro: [
       'For planned surgical care, Truscares helps international patients connect with established hospitals and specialists in Turkey. We coordinate the steps around your procedure so your focus stays on your health.',
       'Every surgical decision is made by licensed medical professionals after appropriate assessment. Our role is to help you prepare, understand the plan, and stay supported throughout.',
     ],
     highlights: [
-      { title: 'Plastic & reconstructive', desc: 'Coordination with specialists for planned reconstructive and aesthetic procedures.' },
-      { title: 'General surgery', desc: 'Access to hospitals for a range of planned general surgical care.' },
-      { title: 'Specialty procedures', desc: 'Connections to specialists across a broad range of fields.' },
-      { title: 'End-to-end coordination', desc: 'Support with timing, logistics, and aftercare around your procedure.' },
+      {
+        title: 'Plastic & reconstructive',
+        desc: 'Coordination with specialists for planned reconstructive and aesthetic procedures.',
+      },
+      {
+        title: 'General surgery',
+        desc: 'Access to hospitals for a range of planned general surgical care.',
+      },
+      {
+        title: 'Specialty procedures',
+        desc: 'Connections to specialists across a broad range of fields.',
+      },
+      {
+        title: 'End-to-end coordination',
+        desc: 'Support with timing, logistics, and aftercare around your procedure.',
+      },
     ],
   },
-]
+  {
+    path: '/aesthetics',
+    name: 'Aesthetic & Wellness Care',
+    h1: 'Aesthetic & Wellness Care in Turkey',
+    metaTitle: 'Aesthetic & Wellness Care in Turkey | Skin & Non-Surgical | Truscares',
+    metaDescription:
+      'Aesthetic and wellness care in Turkey for international patients - skin treatments, non-surgical options, and recovery-focused wellness, coordinated by Truscares.',
+    keywords: [
+      'aesthetic treatments Turkey',
+      'wellness Turkey',
+      'skin treatments Turkey',
+      'non-surgical treatments Turkey',
+      'medical aesthetics Turkey',
+    ],
+    serviceType: 'Aesthetic and wellness care',
+    image: '/content-img/service-aesthetics.png',
+    intro: [
+      'Truscares helps international patients explore considered aesthetic and wellness options in Turkey - supporting how you look and feel, alongside your wider treatment journey.',
+      'We help you understand suitable, non-surgical and recovery-focused options and connect with clinics experienced in caring for patients from abroad.',
+    ],
+    highlights: [
+      {
+        title: 'Skin treatments',
+        desc: 'Modern skin and dermatology-led options planned around your goals.',
+      },
+      { title: 'Non-surgical care', desc: 'Minimally invasive aesthetic options where suitable.' },
+      {
+        title: 'Recovery & wellness',
+        desc: 'Wellness support that complements a treatment or recovery plan.',
+      },
+      {
+        title: 'Coordinated with your visit',
+        desc: 'Aesthetic and wellness care planned around your other appointments.',
+      },
+    ],
+  },
+];
 
 export const getService = (path: string): ServiceContent | undefined =>
-  SERVICES.find((s) => s.path === path)
+  SERVICES.find((s) => s.path === path);

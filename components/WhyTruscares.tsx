@@ -1,28 +1,28 @@
-'use client'
+'use client';
 
-import { Box, Card, CardContent, Typography } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import type { ReactNode } from 'react'
-import HubOutlinedIcon from '@mui/icons-material/HubOutlined'
-import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined'
-import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined'
-import ConnectingAirportsOutlinedIcon from '@mui/icons-material/ConnectingAirportsOutlined'
-import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
-import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined'
-import { Section, SectionHeading } from './Section'
-import { brand } from '@/lib/theme'
+import { Box, Card, CardContent, Typography } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
+import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
+import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined';
+import ConnectingAirportsOutlinedIcon from '@mui/icons-material/ConnectingAirportsOutlined';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
+import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
+import { Section, SectionHeading } from './Section';
+import { brand } from '@/lib/theme';
 
 interface Item {
-  icon: ReactNode
-  title: string
-  desc: string
+  icon: ReactNode;
+  title: string;
+  desc: string;
 }
 
 const ITEMS: Item[] = [
   {
     icon: <HubOutlinedIcon />,
     title: 'Curated clinic network',
-    desc: 'We work with clinics chosen for their standards, experience, and consistent patient care — not the longest list.',
+    desc: 'We work with clinics chosen for their standards, experience, and consistent patient care - not the longest list.',
   },
   {
     icon: <FactCheckOutlinedIcon />,
@@ -49,11 +49,11 @@ const ITEMS: Item[] = [
     title: 'Aftercare guidance',
     desc: 'Support does not end at discharge. We help you follow recovery instructions and stay connected with your clinic.',
   },
-]
+];
 
 export default function WhyTruscares() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   return (
     <Section id="why-truscares">
       <SectionHeading
@@ -66,7 +66,7 @@ export default function WhyTruscares() {
             </Box>
           </>
         }
-        subtitle="We built Truscares to remove the uncertainty from seeking treatment abroad — so every decision is informed, and every patient feels supported."
+        subtitle="We built Truscares to remove the uncertainty from seeking treatment abroad - so every decision is informed, and every patient feels supported."
       />
       <Box
         sx={{
@@ -113,5 +113,5 @@ export default function WhyTruscares() {
         ))}
       </Box>
     </Section>
-  )
+  );
 }

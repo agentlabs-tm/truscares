@@ -3,10 +3,10 @@
  *
  * This is the single source of truth for the WhatsApp destination and message
  * copy. Phase 2 (WhatsApp Business / Meta Cloud API, CRM, lead tracking) only
- * needs to change the transport in `utils/whatsapp.ts` — no component edits.
+ * needs to change the transport in `utils/whatsapp.ts` - no component edits.
  */
 
-/** Official WhatsApp brand greens — used only for WhatsApp-specific affordances. */
+/** Official WhatsApp brand greens - used only for WhatsApp-specific affordances. */
 export const WHATSAPP_GREEN = '#25D366';
 export const WHATSAPP_GREEN_HOVER = '#1EBE5B';
 

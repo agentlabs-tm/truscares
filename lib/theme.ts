@@ -1,7 +1,7 @@
-import { createTheme, type ThemeOptions, alpha } from '@mui/material/styles'
+import { createTheme, type ThemeOptions, alpha } from '@mui/material/styles';
 
 /**
- * Truscares design tokens — derived from the TRUS Care logo.
+ * Truscares design tokens - derived from the TRUS Care logo.
  * Deep indigo brand (#20125B, the "TRUS" wordmark) paired with the logo's
  * warm gold accent (the "Care" wordmark + emblem crescent).
  * Tuned for a premium, Apple-inspired healthcare feel in both light and dark.
@@ -15,11 +15,11 @@ export const brand = {
   gold: '#D19311',
   goldSoft: '#F2B23C',
   goldTint: '#FBF1DA',
-  // Deeper amber used ONLY for small gold text on light surfaces — meets WCAG AA
+  // Deeper amber used ONLY for small gold text on light surfaces - meets WCAG AA
   // (~4.9:1 on white); the bright gold above stays for buttons/icons/decoration.
   goldText: '#9A6A0C',
   green: '#2FA37C',
-}
+};
 
 const fontStack = [
   'var(--font-inter)',
@@ -31,7 +31,7 @@ const fontStack = [
   'Roboto',
   'system-ui',
   'sans-serif',
-].join(',')
+].join(',');
 
 const shared: ThemeOptions = {
   shape: { borderRadius: 20 },
@@ -75,10 +75,10 @@ const shared: ThemeOptions = {
       lineHeight: 1.6,
     },
   },
-}
+};
 
 export const getTheme = (mode: 'light' | 'dark') => {
-  const isLight = mode === 'light'
+  const isLight = mode === 'light';
 
   const palette = isLight
     ? {
@@ -98,7 +98,7 @@ export const getTheme = (mode: 'light' | 'dark') => {
         background: { default: '#080A14', paper: '#111425' },
         text: { primary: '#F2F3F9', secondary: '#9AA0B4' },
         divider: alpha('#FFFFFF', 0.1),
-      }
+      };
 
   return createTheme({
     ...shared,
@@ -112,7 +112,7 @@ export const getTheme = (mode: 'light' | 'dark') => {
             background: alpha(brand.gold, 0.22),
           },
           // Visible keyboard-focus ring for interactive elements (mouse clicks
-          // are unaffected — :focus-visible only triggers for keyboard/AT).
+          // are unaffected - :focus-visible only triggers for keyboard/AT).
           'a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible, .MuiButtonBase-root:focus-visible, .MuiInputBase-root:focus-visible':
             {
               outline: `2px solid ${palette.primary.main}`,
@@ -166,7 +166,8 @@ export const getTheme = (mode: 'light' | 'dark') => {
             borderRadius: 24,
             border: `1px solid ${isLight ? alpha('#20125B', 0.08) : alpha('#FFFFFF', 0.08)}`,
             backgroundColor: isLight ? '#FFFFFF' : '#111425',
-            transition: 'transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease, border-color .28s ease',
+            transition:
+              'transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease, border-color .28s ease',
           },
         },
       },
@@ -193,5 +194,5 @@ export const getTheme = (mode: 'light' | 'dark') => {
         defaultProps: { maxWidth: 'lg' },
       },
     },
-  })
-}
+  });
+};

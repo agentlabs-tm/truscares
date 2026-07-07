@@ -3,6 +3,7 @@ import Hero from '@/components/Hero'
 import TrustBar from '@/components/TrustBar'
 import Treatments from '@/components/Treatments'
 import WhyTruscares from '@/components/WhyTruscares'
+import Team from '@/components/Team'
 import HowItWorks from '@/components/HowItWorks'
 import ClinicExperience from '@/components/ClinicExperience'
 import PatientJourney from '@/components/PatientJourney'
@@ -23,6 +24,7 @@ export default function Home() {
         <TrustBar />
         <Treatments />
         <WhyTruscares />
+        <Team />
         <HowItWorks />
         <ClinicExperience />
         <PatientJourney />

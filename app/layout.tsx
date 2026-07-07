@@ -16,6 +16,8 @@ import {
   SITE_NAME,
   SITE_URL,
   OG_IMAGE,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
 } from '@/lib/seo'
 
 const inter = Inter({
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     locale: 'en_US',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+    images: [{ url: OG_IMAGE, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',

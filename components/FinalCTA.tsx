@@ -14,17 +14,16 @@ export default function FinalCTA() {
     <Box
       id="consultation"
       component="section"
-      sx={{ py: { xs: 8, md: 12 }, backgroundColor: 'background.paper', scrollMarginTop: 80 }}
+      sx={{ py: { xs: 6, md: 9 }, backgroundColor: 'background.paper', scrollMarginTop: 80 }}
     >
       <Container>
         <Box
           sx={{
             position: 'relative',
             overflow: 'hidden',
-            borderRadius: { xs: 6, md: 8 },
-            px: { xs: 4, md: 10 },
-            py: { xs: 6, md: 10 },
-            textAlign: 'center',
+            borderRadius: { xs: 4, md: 5 },
+            px: { xs: 3.5, md: 6 },
+            py: { xs: 4.5, md: 5 },
             color: '#fff',
             background: isDark
               ? `linear-gradient(150deg, #241C57 0%, #0E1122 100%)`
@@ -36,27 +35,53 @@ export default function FinalCTA() {
             aria-hidden
             sx={{
               position: 'absolute',
-              top: -100,
-              right: -80,
-              width: 360,
-              height: 360,
+              top: -80,
+              right: -60,
+              width: 260,
+              height: 260,
               borderRadius: '50%',
               background: `radial-gradient(circle, ${alpha(brand.goldSoft, 0.4)} 0%, transparent 65%)`,
             }}
           />
-          <Stack spacing={3} alignItems="center" sx={{ position: 'relative', maxWidth: 680, mx: 'auto' }}>
-            <Typography variant="h2" component="h2" sx={{ color: '#fff' }}>
-              Ready to Begin Your Healthcare Journey?
-            </Typography>
-            <Typography variant="subtitle1" sx={{ color: alpha('#fff', 0.85) }}>
-              Speak with a Truscares coordinator today. We’ll help you understand your
-              options before you travel.
-            </Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.75} sx={{ mt: 1 }}>
+          <Box
+            sx={{
+              position: 'relative',
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: { xs: 3, md: 5 },
+              textAlign: { xs: 'center', md: 'left' },
+            }}
+          >
+            <Box sx={{ maxWidth: 560 }}>
+              <Typography
+                variant="h2"
+                component="h2"
+                sx={{ color: '#fff', fontSize: 'clamp(1.5rem, 2.6vw, 2.05rem)', mb: 1.25 }}
+              >
+                Ready to Begin Your Healthcare Journey?
+              </Typography>
+              <Typography variant="body1" sx={{ color: alpha('#fff', 0.85) }}>
+                Speak with a Truscares coordinator today — we’ll help you understand your
+                options before you travel.
+              </Typography>
+              <Typography
+                variant="caption"
+                sx={{ display: 'block', color: alpha('#fff', 0.6), mt: 1.5 }}
+              >
+                No obligation · Free initial guidance · Multilingual support
+              </Typography>
+            </Box>
+
+            <Stack
+              direction={{ xs: 'column', sm: 'row', md: 'column' }}
+              spacing={1.5}
+              sx={{ flexShrink: 0, width: { xs: '100%', sm: 'auto' }, alignItems: 'stretch' }}
+            >
               <WhatsappButton
                 source="final-cta"
                 variant="contained"
-                size="large"
                 sx={{
                   backgroundColor: '#fff',
                   color: brand.purple,
@@ -67,7 +92,6 @@ export default function FinalCTA() {
               </WhatsappButton>
               <Button
                 variant="outlined"
-                size="large"
                 component={NextLink}
                 href="/treatments"
                 sx={{
@@ -79,10 +103,7 @@ export default function FinalCTA() {
                 Explore Treatments
               </Button>
             </Stack>
-            <Typography variant="caption" sx={{ color: alpha('#fff', 0.6), mt: 1 }}>
-              No obligation · Free initial guidance · Multilingual support
-            </Typography>
-          </Stack>
+          </Box>
         </Box>
       </Container>
     </Box>
