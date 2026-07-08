@@ -6,7 +6,7 @@
 
 // TODO: replace with the real WhatsApp business number when available.
 export const CONTACT = {
-  whatsappNumber: '+13466293601',
+  whatsappNumber: '+15344000483',
   email: 'hello@truscares.com',
   consultationHref: '/#consultation',
 };
