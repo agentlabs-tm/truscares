@@ -6,7 +6,14 @@ import FloatingWhatsapp from '@/components/FloatingWhatsapp';
 import PageHero from '@/components/PageHero';
 import WhyTurkey from '@/components/WhyTurkey';
 import MedicalDisclaimer from '@/components/MedicalDisclaimer';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
+
+const BREADCRUMB = [
+  { name: 'Home', path: '/' },
+  { name: 'Why Turkey', path: '/why-turkey' },
+];
 
 export const metadata: Metadata = pageMetadata({
   title: 'Why Choose Turkey for Healthcare & Medical Travel | Truscares',
@@ -28,10 +35,11 @@ export default function WhyTurkeyPage() {
       <Navbar />
       <main id="main-content">
         <PageHero
-          title="Why Patients Choose Turkey for Healthcare"
+          title="Why patients consider Turkey for treatment"
+          breadcrumb={BREADCRUMB.map((b) => ({ name: b.name, href: b.path }))}
           intro={[
-            'Turkey has become one of the world’s leading destinations for healthcare travel - combining experienced medical professionals, modern private clinics, competitive pricing, and a strong infrastructure built around international patients.',
-            'Truscares helps patients from the USA, Europe, and beyond navigate that landscape with clear guidance before, during, and after care.',
+            'Turkey is a well-established destination for medical travel, with experienced providers, modern private facilities, and infrastructure built around patients arriving from abroad.',
+            'Truscares helps patients from the USA, Europe, and beyond weigh that landscape and decide with clear, practical guidance.',
           ]}
           source="why-turkey"
         />
@@ -41,6 +49,7 @@ export default function WhyTurkeyPage() {
       </main>
       <Footer />
       <FloatingWhatsapp />
+      <JsonLd data={breadcrumbSchema(BREADCRUMB)} />
     </>
   );
 }

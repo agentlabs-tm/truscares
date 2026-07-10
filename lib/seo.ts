@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://truscares.com';
 export const SITE_NAME = 'Truscares';
 
-export const DEFAULT_TITLE = 'Truscares - Your Health Care Partner';
+export const DEFAULT_TITLE = 'Medical Travel & Healthcare in Turkey | Truscares';
 
 export const DEFAULT_DESCRIPTION =
   'Truscares helps international patients connect with trusted clinics in Turkey for dental care, orthodontics, hair restoration, checkups, surgeries, and personalized treatment journeys.';
