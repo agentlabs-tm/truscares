@@ -32,18 +32,6 @@ export default function FinalCTA() {
           }}
         >
           <Box
-            aria-hidden
-            sx={{
-              position: 'absolute',
-              top: -80,
-              right: -60,
-              width: 260,
-              height: 260,
-              borderRadius: '50%',
-              background: `radial-gradient(circle, ${alpha(brand.goldSoft, 0.4)} 0%, transparent 65%)`,
-            }}
-          />
-          <Box
             sx={{
               position: 'relative',
               display: 'flex',
@@ -60,17 +48,19 @@ export default function FinalCTA() {
                 component="h2"
                 sx={{ color: '#fff', fontSize: 'clamp(1.5rem, 2.6vw, 2.05rem)', mb: 1.25 }}
               >
-                Ready to Begin Your Healthcare Journey?
+                Start with a conversation, not a commitment
               </Typography>
               <Typography variant="body1" sx={{ color: alpha('#fff', 0.85) }}>
-                Speak with a Truscares coordinator today — we’ll help you understand your
-                options before you travel.
+                Tell us what treatment you’re considering and what you’d like to know. A coordinator
+                will walk you through the next steps and what information a clinic may need to
+                review.
               </Typography>
               <Typography
                 variant="caption"
                 sx={{ display: 'block', color: alpha('#fff', 0.6), mt: 1.5 }}
               >
-                No obligation · Free initial guidance · Multilingual support
+                No obligation · Multilingual support · Medical decisions remain between you and the
+                licensed provider
               </Typography>
             </Box>
 
@@ -88,7 +78,7 @@ export default function FinalCTA() {
                   '&:hover': { backgroundColor: alpha('#fff', 0.9) },
                 }}
               >
-                Chat on WhatsApp
+                Start Free Consultation
               </WhatsappButton>
               <Button
                 variant="outlined"

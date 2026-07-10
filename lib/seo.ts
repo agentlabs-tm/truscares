@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://truscares.com';
 export const SITE_NAME = 'Truscares';
 
-export const DEFAULT_TITLE = 'Truscares - Your Health Care Partner';
+export const DEFAULT_TITLE = 'Medical Travel & Healthcare in Turkey | Truscares';
 
 export const DEFAULT_DESCRIPTION =
   'Truscares helps international patients connect with trusted clinics in Turkey for dental care, orthodontics, hair restoration, checkups, surgeries, and personalized treatment journeys.';
@@ -19,9 +19,9 @@ export const SITE_KEYWORDS = [
   'medical travel Turkey',
 ];
 
-export const OG_IMAGE = '/content-img/SocialShare-OGImage.png';
-export const OG_IMAGE_WIDTH = 1731;
-export const OG_IMAGE_HEIGHT = 909;
+export const OG_IMAGE = '/content-img/SocialShare-OGImage.jpg';
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
 
 interface PageMetaInput {
   title: string;

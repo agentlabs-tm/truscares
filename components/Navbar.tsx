@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useState } from 'react'
 import NextLink from 'next/link'
+import { usePathname } from 'next/navigation'
 import Stack from './ui/Stack'
 import {
   AppBar,
@@ -29,6 +30,13 @@ export default function Navbar() {
   const isDark = theme.palette.mode === 'dark'
   const { toggle } = useContext(ColorModeContext)
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  const isActive = (href: string) => {
+    const base = href.split('#')[0]
+    if (!base || base === '/') return false
+    return pathname === base || pathname.startsWith(`${base}/`)
+  }
 
   const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 20 })
 
@@ -69,24 +77,28 @@ export default function Navbar() {
               spacing={0.5}
               sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}
             >
-              {NAV_LINKS.map((link) => (
-                <Button
-                  key={link.href}
-                  component={NextLink}
-                  href={link.href}
-                  sx={{
-                    color: 'text.secondary',
-                    fontWeight: 550,
-                    px: 1.5,
-                    '&:hover': {
-                      color: 'text.primary',
-                      backgroundColor: alpha(theme.palette.text.primary, 0.05),
-                    },
-                  }}
-                >
-                  {link.label}
-                </Button>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.href)
+                return (
+                  <Button
+                    key={link.href}
+                    component={NextLink}
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    sx={{
+                      color: active ? 'text.primary' : 'text.secondary',
+                      fontWeight: active ? 650 : 550,
+                      px: 1.5,
+                      '&:hover': {
+                        color: 'text.primary',
+                        backgroundColor: alpha(theme.palette.text.primary, 0.05),
+                      },
+                    }}
+                  >
+                    {link.label}
+                  </Button>
+                )
+              })}
             </Stack>
 
             <Tooltip title={isDark ? 'Light mode' : 'Dark mode'}>
@@ -148,25 +160,32 @@ export default function Navbar() {
         </Stack>
         <Divider sx={{ mb: 1 }} />
         <Stack spacing={0.5} sx={{ mt: 1 }}>
-          {NAV_LINKS.map((link) => (
-            <Button
-              key={link.href}
-              component={NextLink}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              fullWidth
-              sx={{
-                justifyContent: 'flex-start',
-                py: 1.75,
-                px: 2,
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                color: 'text.primary',
-              }}
-            >
-              {link.label}
-            </Button>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link.href)
+            return (
+              <Button
+                key={link.href}
+                component={NextLink}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                fullWidth
+                aria-current={active ? 'page' : undefined}
+                sx={{
+                  justifyContent: 'flex-start',
+                  py: 1.75,
+                  px: 2,
+                  fontSize: '1.1rem',
+                  fontWeight: 600,
+                  color: active ? 'secondary.main' : 'text.primary',
+                  backgroundColor: active
+                    ? alpha(theme.palette.secondary.main, isDark ? 0.14 : 0.1)
+                    : 'transparent',
+                }}
+              >
+                {link.label}
+              </Button>
+            )
+          })}
         </Stack>
         <Button
           variant="contained"

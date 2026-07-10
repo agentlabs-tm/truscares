@@ -9,7 +9,7 @@ import BiotechOutlinedIcon from '@mui/icons-material/BiotechOutlined'
 import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined'
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded'
 import { Section, SectionHeading } from './Section'
-import { brand } from '@/lib/theme'
+import { brand, interactiveCardSx } from '@/lib/theme'
 
 const FEATURES: { icon: ReactNode; title: string; desc: string }[] = [
   {
@@ -58,7 +58,7 @@ export default function ClinicExperience() {
             p: { xs: 4, md: 5 },
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center',
+            justifyContent: 'flex-end',
             border: `1px solid ${theme.palette.divider}`,
             background: isDark
               ? `linear-gradient(155deg, #1A1F38 0%, #0E1122 100%)`
@@ -66,47 +66,32 @@ export default function ClinicExperience() {
             color: '#fff',
           }}
         >
-          {/* Real clinic photography */}
           <Image
-            src="/content-img/ClinicExperience.png"
-            alt="Modern clinic interior in Turkey welcoming international patients"
+            src="/content-img/ClinicExperience.webp"
+            alt="A modern clinic interior in Turkey set up for patients travelling from abroad"
             fill
             sizes="(max-width: 900px) 100vw, 520px"
             style={{ objectFit: 'cover' }}
           />
-          {/* Scrim: keeps the white heading readable over the photo */}
           <Box
             aria-hidden
             sx={{
               position: 'absolute',
               inset: 0,
               zIndex: 1,
-              background: `linear-gradient(155deg, ${alpha(brand.purple, 0.86)} 0%, ${alpha(brand.purple, 0.55)} 55%, ${alpha('#0E1122', 0.7)} 100%)`,
+              background: `linear-gradient(180deg, ${alpha('#0E1122', 0.2)} 0%, ${alpha('#0E1122', 0.78)} 100%)`,
             }}
           />
-          <Box
-            aria-hidden
-            sx={{
-              position: 'absolute',
-              zIndex: 1,
-              top: -60,
-              right: -40,
-              width: 240,
-              height: 240,
-              borderRadius: '50%',
-              background: `radial-gradient(circle, ${alpha(brand.goldSoft, 0.5)} 0%, transparent 65%)`,
-            }}
-          />
-          <Stack spacing={1.5} sx={{ position: 'relative', zIndex: 2 }}>
+          <Stack spacing={1.5} sx={{ position: 'relative', zIndex: 2, mt: 'auto' }}>
             <Typography variant="overline" sx={{ color: alpha('#fff', 0.75) }}>
               The clinic experience
             </Typography>
-            <Typography variant="h3" component="p" sx={{ color: '#fff', maxWidth: 320 }}>
-              Modern facilities, built to welcome patients from around the world.
+            <Typography variant="h3" component="p" sx={{ color: '#fff', maxWidth: 340 }}>
+              Modern facilities, organised around visiting patients
             </Typography>
             <Typography variant="body2" sx={{ color: alpha('#fff', 0.82), maxWidth: 360 }}>
-              Truscares works with clinics in Turkey that combine current technology
-              with an experience shaped for international patients.
+              We work with clinics in Turkey that pair current technology with care structured for
+              people travelling for treatment.
             </Typography>
           </Stack>
         </Box>
@@ -133,7 +118,7 @@ export default function ClinicExperience() {
                 sx={{
                   height: '100%',
                   backgroundColor: 'background.default',
-                  '&:hover': { borderColor: alpha(brand.gold, 0.45) },
+                  ...interactiveCardSx(isDark),
                 }}
               >
                 <CardContent sx={{ p: 3 }}>

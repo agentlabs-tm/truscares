@@ -21,12 +21,14 @@ export default function WhatsappButton({
   onClick,
   ...rest
 }: WhatsappButtonProps) {
+  const label = typeof children === 'string' ? children : undefined
   return (
     <Button
       component="a"
       href={buildWhatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={label ? `${label} — opens WhatsApp in a new tab` : undefined}
       onClick={(event: MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault()
         openWhatsapp({ source, message })

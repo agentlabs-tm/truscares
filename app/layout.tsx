@@ -20,9 +20,11 @@ import {
   OG_IMAGE_HEIGHT,
 } from '@/lib/seo'
 
+// Load Inter as a variable font (no fixed weight list) so the theme's
+// intermediate weights (550, 650, 750) render exactly instead of snapping to
+// the nearest static instance. One variable file replaces four subset files.
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-inter',
 })
