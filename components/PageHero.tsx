@@ -8,21 +8,18 @@ import WhatsappButton from './WhatsappButton'
 import { eyebrowColor } from './Section'
 import type { WhatsappSource } from '@/lib/utils/whatsapp'
 
-/**
- * Shared page header for non-homepage routes: a single H1, optional eyebrow and
- * intro paragraphs, and consistent CTAs. Keeps heading structure correct
- * (exactly one H1 per page) across the site.
- */
 export default function PageHero({
   eyebrow,
   title,
   intro = [],
   source,
+  secondaryCta = { label: 'Explore Treatment Options', href: '/treatments' },
 }: {
   eyebrow?: string
   title: string
   intro?: string[]
   source: WhatsappSource
+  secondaryCta?: { label: string; href: string } | null
 }) {
   const theme = useTheme()
 
@@ -62,22 +59,24 @@ export default function PageHero({
           <WhatsappButton source={source} variant="contained" color="primary" size="large">
             Start Free Consultation
           </WhatsappButton>
-          <Button
-            variant="outlined"
-            size="large"
-            component={NextLink}
-            href="/treatments"
-            sx={{
-              borderColor: alpha(theme.palette.text.primary, 0.2),
-              color: 'text.primary',
-              '&:hover': {
-                borderColor: 'text.primary',
-                backgroundColor: alpha(theme.palette.text.primary, 0.04),
-              },
-            }}
-          >
-            Explore Treatment Options
-          </Button>
+          {secondaryCta && (
+            <Button
+              variant="outlined"
+              size="large"
+              component={NextLink}
+              href={secondaryCta.href}
+              sx={{
+                borderColor: alpha(theme.palette.text.primary, 0.2),
+                color: 'text.primary',
+                '&:hover': {
+                  borderColor: 'text.primary',
+                  backgroundColor: alpha(theme.palette.text.primary, 0.04),
+                },
+              }}
+            >
+              {secondaryCta.label}
+            </Button>
+          )}
         </Stack>
       </Container>
     </Box>

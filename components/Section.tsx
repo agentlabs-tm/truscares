@@ -5,19 +5,16 @@ import type { Theme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
 import { brand } from '@/lib/theme'
 
-/** Contrast-safe gold for small eyebrow text: deep amber on light, bright on dark. */
 export const eyebrowColor = (theme: Theme) =>
   theme.palette.mode === 'dark' ? theme.palette.secondary.main : brand.goldText
 
 interface SectionProps {
   id?: string
   children: ReactNode
-  /** subtle alternating background */
   tinted?: boolean
   sx?: object
 }
 
-/** Consistent vertical rhythm + max width for every marketing section. */
 export function Section({ id, children, tinted = false, sx }: SectionProps) {
   return (
     <Box

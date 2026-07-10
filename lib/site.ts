@@ -1,18 +1,10 @@
-/**
- * Central content + config for the Truscares marketing site.
- * Editable copy lives here so the page stays free of hard-coded strings.
- * Placeholders (e.g. WhatsApp number) are clearly marked for later wiring.
- */
-
 // TODO: replace with the real WhatsApp business number when available.
 export const CONTACT = {
-  whatsappNumber: '+15344000483',
+  whatsappNumber: '+13468850056',
   email: 'info@truscares.com',
   consultationHref: '/#consultation',
 };
 
-// Root-relative hrefs (leading "/") so the nav works from any route, not just
-// the homepage - "/#treatments" scrolls the homepage section, "/faq" is a page.
 export const NAV_LINKS = [
   { label: 'Treatments', href: '/treatments' },
   { label: 'How It Works', href: '/#how-it-works' },

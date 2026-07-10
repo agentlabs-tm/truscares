@@ -1,10 +1,10 @@
 'use client';
 
-import { Box, Card, CardContent, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
+import NextLink from 'next/link';
 import Stack from './ui/Stack';
-import AppLink from './ui/AppLink';
 import FeatureImage from './FeatureImage';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
@@ -14,14 +14,12 @@ import { brand } from '@/lib/theme';
 import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER, treatmentMessage } from '@/lib/config/whatsapp';
 import WhatsappButton from './WhatsappButton';
 
-/** Stable analytics slug from a treatment title, e.g. "Hair Restoration" → "hair-restoration". */
 const slugify = (value: string): string =>
   value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
-// Elegant line icons only - no cartoon glyphs.
 import DentalOutlinedIcon from '@mui/icons-material/CleanHandsOutlined';
 import SentimentSatisfiedAltRoundedIcon from '@mui/icons-material/SentimentSatisfiedAltRounded';
 import ContentCutRoundedIcon from '@mui/icons-material/ContentCutRounded';
@@ -34,7 +32,6 @@ interface Treatment {
   title: string;
   desc: string;
   points: string[];
-  /** Dedicated service page, when one exists. */
   route?: string;
 }
 
@@ -132,40 +129,42 @@ function TreatmentCard({ t }: { t: Treatment }) {
           ))}
         </Stack>
         <Box sx={{ mt: 'auto' }}>
-          <WhatsappButton
-            source={`treatment-${slugify(t.title)}`}
-            message={treatmentMessage(t.title)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              borderColor: alpha(WHATSAPP_GREEN, isDark ? 0.55 : 0.45),
-              color: WHATSAPP_GREEN_HOVER,
-              '&:hover': {
-                borderColor: WHATSAPP_GREEN,
-                backgroundColor: alpha(WHATSAPP_GREEN, isDark ? 0.14 : 0.08),
-              },
-            }}
-          >
-            Ask About This Treatment
-          </WhatsappButton>
-          {t.route && (
-            <AppLink
+          {t.route ? (
+            <Button
+              component={NextLink}
               href={t.route}
-              underline="none"
+              variant="outlined"
+              fullWidth
+              endIcon={<ArrowForwardRoundedIcon />}
               sx={{
-                mt: 1.5,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 0.5,
-                fontSize: '.9rem',
-                fontWeight: 600,
+                justifyContent: 'space-between',
+                borderColor: alpha(brand.purple, isDark ? 0.5 : 0.28),
                 color: 'primary.main',
-                '&:hover': { color: 'secondary.main' },
+                '&:hover': {
+                  borderColor: 'primary.main',
+                  backgroundColor: alpha(brand.purple, isDark ? 0.16 : 0.06),
+                },
               }}
             >
-              Explore {t.title} in Turkey
-              <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
-            </AppLink>
+              Explore {t.title}
+            </Button>
+          ) : (
+            <WhatsappButton
+              source={`treatment-${slugify(t.title)}`}
+              message={treatmentMessage(t.title)}
+              variant="outlined"
+              fullWidth
+              sx={{
+                borderColor: alpha(WHATSAPP_GREEN, isDark ? 0.55 : 0.45),
+                color: WHATSAPP_GREEN_HOVER,
+                '&:hover': {
+                  borderColor: WHATSAPP_GREEN,
+                  backgroundColor: alpha(WHATSAPP_GREEN, isDark ? 0.14 : 0.08),
+                },
+              }}
+            >
+              Ask About This Treatment
+            </WhatsappButton>
           )}
         </Box>
       </CardContent>

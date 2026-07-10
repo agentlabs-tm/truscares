@@ -5,7 +5,6 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import Stack from './ui/Stack';
 import { Section, eyebrowColor } from './Section';
 import FeatureImage from './FeatureImage';
-import WhatsappButton from './WhatsappButton';
 
 const POINTS = [
   'One dedicated coordinator, from first question to aftercare',
@@ -13,10 +12,6 @@ const POINTS = [
   'A real person to answer questions in your timezone',
 ];
 
-/**
- * "Meet the team" section - an E-E-A-T / trust lever for a medical-travel
- * business. Honest copy only: no invented names, titles, or credentials.
- */
 export default function Team() {
   return (
     <Section id="team">
@@ -48,7 +43,7 @@ export default function Team() {
             falls through the cracks.
           </Typography>
 
-          <Stack spacing={1.5} sx={{ mb: 4 }}>
+          <Stack spacing={1.5}>
             {POINTS.map((p) => (
               <Stack key={p} direction="row" spacing={1.25} alignItems="center">
                 <CheckRoundedIcon sx={{ fontSize: 18, color: 'success.main', flexShrink: 0 }} />
@@ -58,10 +53,6 @@ export default function Team() {
               </Stack>
             ))}
           </Stack>
-
-          <WhatsappButton source="team" variant="contained" color="primary" size="large">
-            Talk to a Coordinator
-          </WhatsappButton>
         </Box>
       </Box>
     </Section>

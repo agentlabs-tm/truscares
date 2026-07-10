@@ -6,12 +6,6 @@ import Stack from './ui/Stack'
 import AppLink from './ui/AppLink'
 import type { ReactNode } from 'react'
 
-/**
- * Shared layout for legal/policy pages (Privacy, Terms, …).
- * Renders the single H1 + effective date, then applies readable "prose" styling
- * to plain semantic children (<h2>/<p>/<ul>/<li>/<a>/<strong>) so each document
- * stays simple, semantic, and indexable.
- */
 export default function LegalPageView({
   title,
   effectiveDate,

@@ -27,8 +27,7 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-/** Pre-hydration: set colorScheme from stored/OS preference to avoid a flash. */
-const THEME_INIT = `(function(){try{var k='truscares-color-mode',m=localStorage.getItem(k);if(m!=='light'&&m!=='dark'){m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.style.colorScheme=m;}catch(e){}})();`
+const THEME_INIT =`(function(){try{var k='truscares-color-mode',m=localStorage.getItem(k);if(m!=='light'&&m!=='dark'){m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.style.colorScheme=m;}catch(e){}})();`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

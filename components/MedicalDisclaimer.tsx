@@ -5,11 +5,6 @@ import { alpha, useTheme } from '@mui/material/styles'
 import HealthAndSafetyOutlinedIcon from '@mui/icons-material/HealthAndSafetyOutlined'
 import { brand } from '@/lib/theme'
 
-/**
- * E-E-A-T medical disclaimer. Reused across service pages so the trust language
- * is consistent everywhere. Set `contained={false}` when the parent already
- * provides a Container.
- */
 export default function MedicalDisclaimer({ contained = true }: { contained?: boolean }) {
   const isDark = useTheme().palette.mode === 'dark'
 

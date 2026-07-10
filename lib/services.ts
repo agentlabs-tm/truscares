@@ -1,29 +1,13 @@
-/**
- * Content model for the dedicated treatment/service pages.
- *
- * Each entry produces: a real indexable route, unique <title>/description,
- * a single H1, on-page copy, and a Service JSON-LD block. Copy is deliberately
- * conservative - Truscares coordinates care; clinics and licensed providers
- * deliver it. No invented statistics, clinic names, or outcomes.
- */
 export interface ServiceContent {
-  /** Route path, e.g. "/dental". */
   path: string;
-  /** Short label used in nav/links, e.g. "Dental & Smile Design". */
   name: string;
-  /** Page H1. */
   h1: string;
-  /** <title> text. */
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
-  /** schema.org Service serviceType. */
   serviceType: string;
-  /** Hero image (public path), 3:2 landscape. */
   image: string;
-  /** Lead paragraph(s), rendered under the H1. */
   intro: string[];
-  /** "What this can include" - H3 cards. */
   highlights: { title: string; desc: string }[];
 }
 

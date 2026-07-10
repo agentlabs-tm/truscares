@@ -1,22 +1,12 @@
 import { createTheme, type ThemeOptions, alpha } from '@mui/material/styles';
 
-/**
- * Truscares design tokens - derived from the TRUS Care logo.
- * Deep indigo brand (#20125B, the "TRUS" wordmark) paired with the logo's
- * warm gold accent (the "Care" wordmark + emblem crescent).
- * Tuned for a premium, Apple-inspired healthcare feel in both light and dark.
- */
-
 export const brand = {
   purple: '#20125B',
   purpleSoft: '#3A2A8C',
   purpleTint: '#EDEAF7',
-  // Gold accent sampled from the logo: deep amber "Care" text → bright crescent.
   gold: '#D19311',
   goldSoft: '#F2B23C',
   goldTint: '#FBF1DA',
-  // Deeper amber used ONLY for small gold text on light surfaces - meets WCAG AA
-  // (~4.9:1 on white); the bright gold above stays for buttons/icons/decoration.
   goldText: '#9A6A0C',
   green: '#2FA37C',
 };
@@ -111,8 +101,6 @@ export const getTheme = (mode: 'light' | 'dark') => {
           '::selection': {
             background: alpha(brand.gold, 0.22),
           },
-          // Visible keyboard-focus ring for interactive elements (mouse clicks
-          // are unaffected - :focus-visible only triggers for keyboard/AT).
           'a:focus-visible, button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible, .MuiButtonBase-root:focus-visible, .MuiInputBase-root:focus-visible':
             {
               outline: `2px solid ${palette.primary.main}`,

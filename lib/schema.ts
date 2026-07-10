@@ -1,11 +1,3 @@
-/**
- * JSON-LD structured data builders (schema.org).
- *
- * Rendered as <script type="application/ld+json"> in Server Components so the
- * markup is present in the initial HTML for crawlers. Claims are kept realistic:
- * Truscares is a medical-travel coordination business, not a clinic, and we do
- * not assert reviews, ratings, awards, or medical outcomes.
- */
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION, OG_IMAGE } from './seo'
 import { CONTACT } from './site'
 import { FAQS } from './faqs'
@@ -101,7 +93,6 @@ export function serviceSchema(service: ServiceContent) {
   }
 }
 
-/** Renders one or more JSON-LD objects. Usage: {jsonLd(organizationSchema())} */
 export function jsonLdScript(data: object) {
   return {
     type: 'application/ld+json' as const,

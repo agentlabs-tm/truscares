@@ -7,7 +7,6 @@ import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import { Section, SectionHeading } from './Section';
 import { brand } from '@/lib/theme';
 
-// Intentionally no invented names or reviews - placeholders only.
 const PLACEHOLDERS = [
   {
     icon: <FormatQuoteRoundedIcon />,

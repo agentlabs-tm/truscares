@@ -89,7 +89,6 @@ export default function Hero() {
         backgroundColor: 'background.default',
       }}
     >
-      {/* soft ambient wash - subtle, not an AI blob */}
       <Box
         aria-hidden
         sx={{
@@ -133,7 +132,6 @@ export default function Hero() {
             alignItems: 'center',
           }}
         >
-          {/* Copy column */}
           <Box>
             <Chip
               icon={<VerifiedRoundedIcon />}
@@ -212,11 +210,32 @@ export default function Hero() {
             </Box>
           </Box>
 
-          {/* Visual column */}
+          <Box
+            sx={{
+              display: { xs: 'block', sm: 'none' },
+              position: 'relative',
+              width: '100%',
+              aspectRatio: '4 / 3',
+              borderRadius: 6,
+              overflow: 'hidden',
+              border: `1px solid ${theme.palette.divider}`,
+              boxShadow: isDark ? '0 24px 60px rgba(0,0,0,.5)' : '0 20px 50px rgba(32,18,91,.16)',
+            }}
+          >
+            <Image
+              src="/content-img/Hero.png"
+              alt="International patient consulting with a Truscares coordinator at a modern clinic in Turkey"
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: 'cover' }}
+            />
+          </Box>
+
           <Box
             sx={{
               position: 'relative',
-              minHeight: { xs: 420, md: 520 },
+              minHeight: { sm: 440, md: 520 },
               display: { xs: 'none', sm: 'block' },
             }}
           >
@@ -246,7 +265,6 @@ export default function Hero() {
   );
 }
 
-/** Hero visual - real clinic/patient photography inside a rounded, elevated frame. */
 function HeroComposition() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
@@ -260,7 +278,6 @@ function HeroComposition() {
         overflow: 'hidden',
         border: `1px solid ${theme.palette.divider}`,
         boxShadow: isDark ? '0 40px 90px rgba(0,0,0,.6)' : '0 40px 90px rgba(32,18,91,.18)',
-        // Gradient shows behind the photo while it loads (no flash of empty space).
         background: isDark
           ? `linear-gradient(160deg, #1A1F38 0%, #0E1122 100%)`
           : `linear-gradient(160deg, ${brand.purpleTint} 0%, ${brand.goldTint} 100%)`,

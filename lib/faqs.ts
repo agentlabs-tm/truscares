@@ -1,11 +1,3 @@
-/**
- * Canonical FAQ content - consumed by the FAQ component (visible, indexable
- * accordion) AND by the FAQPage JSON-LD builder, so the structured data always
- * matches the on-page text (a Google rich-result requirement).
- *
- * Answers are intentionally conservative: Truscares is a coordination/guidance
- * platform, not a clinic. No medical guarantees, no invented claims.
- */
 export interface Faq {
   q: string;
   a: string;

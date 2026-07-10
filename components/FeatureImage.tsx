@@ -4,10 +4,6 @@ import Image from 'next/image'
 import { Box } from '@mui/material'
 import { useTheme, type SxProps, type Theme } from '@mui/material/styles'
 
-/**
- * Reusable rounded, elevated content image. Uses next/image `fill` inside a
- * fixed-aspect box so it optimizes, stays responsive, and never shifts layout.
- */
 export default function FeatureImage({
   src,
   alt,

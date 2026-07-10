@@ -33,6 +33,7 @@ export default function TreatmentsPage() {
             'Explore the treatments below, then start a free consultation to find the right path for your health goals.',
           ]}
           source="treatments"
+          secondaryCta={{ label: 'Browse Treatments', href: '#treatments' }}
         />
         <Treatments />
         <FinalCTA />

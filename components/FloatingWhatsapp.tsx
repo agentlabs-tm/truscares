@@ -6,12 +6,6 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { WHATSAPP_GREEN } from '@/lib/config/whatsapp';
 import { buildWhatsappLink, openWhatsapp } from '@/lib/utils/whatsapp';
 
-/**
- * The single, persistent WhatsApp affordance - a labeled pill in the
- * bottom-right corner. A visible label reads more clearly than a bare icon FAB.
- * iPhone safe-area insets keep it clear of the browser toolbar; on phones it
- * collapses to a compact single-line label so it never covers content.
- */
 export default function FloatingWhatsapp() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';

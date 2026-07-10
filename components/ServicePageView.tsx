@@ -15,12 +15,6 @@ import { brand } from '@/lib/theme';
 import { treatmentMessage } from '@/lib/config/whatsapp';
 import { SERVICES, type ServiceContent } from '@/lib/services';
 
-/**
- * Renders a full dedicated treatment/service page from a ServiceContent entry:
- * breadcrumb, single H1, intro, H3 highlight cards, cross-links to the other
- * services (descriptive anchors, good internal linking), and the disclaimer.
- * The route wrapper adds Navbar, Footer, FinalCTA, and Service JSON-LD.
- */
 export default function ServicePageView({ service }: { service: ServiceContent }) {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
@@ -29,7 +23,6 @@ export default function ServicePageView({ service }: { service: ServiceContent }
 
   return (
     <>
-      {/* Hero header */}
       <Box
         component="section"
         sx={{
@@ -117,11 +110,9 @@ export default function ServicePageView({ service }: { service: ServiceContent }
               </Stack>
             </Box>
 
-            {/* Service imagery */}
             <Box
               sx={{
                 position: 'relative',
-                display: { xs: 'none', md: 'block' },
                 aspectRatio: '3 / 2',
                 borderRadius: 6,
                 overflow: 'hidden',
@@ -142,7 +133,6 @@ export default function ServicePageView({ service }: { service: ServiceContent }
         </Container>
       </Box>
 
-      {/* Highlights */}
       <Section>
         <SectionHeading
           align="left"
@@ -191,7 +181,6 @@ export default function ServicePageView({ service }: { service: ServiceContent }
         </Box>
       </Section>
 
-      {/* Cross-links to other services */}
       <Section tinted>
         <SectionHeading
           align="left"

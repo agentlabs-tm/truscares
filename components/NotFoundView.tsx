@@ -5,7 +5,6 @@ import { Box, Button, Container, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
 import Stack from './ui/Stack'
 
-/** Branded 404 body. Rendered by app/not-found.tsx inside the site chrome. */
 export default function NotFoundView() {
   const theme = useTheme()
 
