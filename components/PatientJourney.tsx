@@ -10,7 +10,7 @@ import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import { Section, SectionHeading } from './Section';
 import FeatureImage from './FeatureImage';
-import { brand } from '@/lib/theme';
+import { brand, interactiveCardSx } from '@/lib/theme';
 
 interface Phase {
   icon: ReactNode;
@@ -52,8 +52,8 @@ export default function PatientJourney() {
     <Section id="journey" tinted>
       <SectionHeading
         eyebrow="Patient Journey"
-        title="Supported before, during, and after your trip"
-        subtitle="Every stage is planned so you feel prepared and cared for - from the first message to your recovery at home."
+        title="Supported at each stage of your journey"
+        subtitle="From your first message to your recovery at home, each step is planned so you know what comes next."
       />
 
       <FeatureImage
@@ -77,7 +77,7 @@ export default function PatientJourney() {
               position: 'relative',
               height: '100%',
               overflow: 'visible',
-              '&:hover': { transform: 'translateY(-5px)', borderColor: alpha(brand.gold, 0.45) },
+              ...interactiveCardSx(isDark),
             }}
           >
             <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
@@ -94,8 +94,8 @@ export default function PatientJourney() {
                     borderRadius: 3,
                     display: 'grid',
                     placeItems: 'center',
-                    color: '#fff',
-                    background: `linear-gradient(135deg, ${brand.purpleSoft}, ${brand.gold})`,
+                    color: 'primary.main',
+                    backgroundColor: alpha(theme.palette.primary.main, isDark ? 0.2 : 0.09),
                   }}
                 >
                   {phase.icon}

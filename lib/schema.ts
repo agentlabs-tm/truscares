@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION, OG_IMAGE } from './seo'
 import { CONTACT } from './site'
-import { FAQS } from './faqs'
+import type { Faq } from './faqs'
 import { SERVICES, type ServiceContent } from './services'
 
 const LOGO = `${SITE_URL}/PNG/icon/truscares-icon-512x512.png`
@@ -43,11 +43,6 @@ export function medicalBusinessSchema() {
     email: CONTACT.email,
     telephone: sanitizePhone(CONTACT.whatsappNumber),
     areaServed: ['United States', 'Europe', 'Worldwide'],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Istanbul',
-      addressCountry: 'TR',
-    },
     availableService: SERVICES.map((s) => ({
       '@type': 'MedicalProcedure',
       name: s.name,
@@ -68,11 +63,11 @@ export function websiteSchema() {
   }
 }
 
-export function faqPageSchema() {
+export function faqPageSchema(faqs: Faq[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -90,6 +85,19 @@ export function serviceSchema(service: ServiceContent) {
     description: service.metaDescription,
     areaServed: ['United States', 'Europe', 'Worldwide'],
     provider: { '@id': `${SITE_URL}/#organization` },
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === '/' ? '' : item.path}`,
+    })),
   }
 }
 

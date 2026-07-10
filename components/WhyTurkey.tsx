@@ -9,28 +9,28 @@ import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined'
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined'
 import { Section, SectionHeading } from './Section'
 import FeatureImage from './FeatureImage'
-import { brand } from '@/lib/theme'
+import { interactiveCardSx } from '@/lib/theme'
 
 const REASONS: { icon: ReactNode; title: string; desc: string }[] = [
   {
     icon: <WorkspacePremiumOutlinedIcon />,
-    title: 'Experienced medical professionals',
-    desc: 'A large community of doctors and specialists with significant experience treating international patients.',
+    title: 'Experienced providers',
+    desc: 'Many clinics have treated patients from abroad and are set up for their needs.',
   },
   {
     icon: <ApartmentOutlinedIcon />,
-    title: 'Modern private clinics',
-    desc: 'Contemporary facilities and technology across dental, hair, and surgical care.',
+    title: 'Modern private facilities',
+    desc: 'Contemporary equipment and technology across dental, hair, and surgical care.',
   },
   {
     icon: <PaymentsOutlinedIcon />,
-    title: 'Competitive pricing',
-    desc: 'Access to high-quality care at costs that are often more accessible than at home.',
+    title: 'Cost differences',
+    desc: 'Treatment costs can differ from those at home. Your estimate is confirmed by the clinic before you travel.',
   },
   {
     icon: <SupportAgentOutlinedIcon />,
-    title: 'Strong patient infrastructure',
-    desc: 'An established ecosystem for medical travel, from transfers to translation and hospitality.',
+    title: 'Travel infrastructure',
+    desc: 'An established ecosystem for medical travel, from transfers to interpretation and accommodation.',
   },
 ]
 
@@ -41,12 +41,12 @@ export default function WhyTurkey() {
     <Section id="why-turkey">
       <SectionHeading
         eyebrow="Why Turkey"
-        title="Why Patients Choose Turkey for Healthcare"
-        subtitle="Turkey has become one of the world’s leading destinations for healthcare travel because of its experienced medical professionals, modern private clinics, competitive pricing, and strong international patient infrastructure."
+        title="Why patients consider Turkey for treatment"
+        subtitle="Turkey is a well-established destination for medical travel, with private facilities, experienced providers, and infrastructure built around patients arriving from abroad."
       />
       <FeatureImage
         src="/content-img/WhyTurkey.png"
-        alt="Turkey as a leading destination for international healthcare travel"
+        alt="A modern private clinic in Turkey that treats patients travelling from abroad"
         ratio={{ xs: '16 / 10', md: '21 / 9' }}
         sizes="(max-width: 1200px) 100vw, 1152px"
         sx={{ mb: { xs: 4, md: 6 } }}
@@ -68,8 +68,7 @@ export default function WhyTurkey() {
               borderRadius: 5,
               backgroundColor: 'background.default',
               border: `1px solid ${theme.palette.divider}`,
-              transition: 'border-color .28s ease, transform .28s ease',
-              '&:hover': { borderColor: alpha(brand.gold, 0.4), transform: 'translateY(-3px)' },
+              ...interactiveCardSx(isDark),
             }}
           >
             <Box
@@ -96,6 +95,20 @@ export default function WhyTurkey() {
             </Box>
           </Stack>
         ))}
+      </Box>
+      <Box
+        sx={{
+          mt: { xs: 4, md: 5 },
+          p: { xs: 2.5, md: 3 },
+          borderRadius: 4,
+          borderLeft: `3px solid ${theme.palette.secondary.main}`,
+          backgroundColor: alpha(theme.palette.secondary.main, isDark ? 0.1 : 0.06),
+        }}
+      >
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Treatment suitability, provider qualifications, total cost, recovery needs, and travel
+          risks should be weighed individually. Cost alone should not decide a healthcare choice.
+        </Typography>
       </Box>
     </Section>
   )

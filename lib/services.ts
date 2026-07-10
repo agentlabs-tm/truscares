@@ -9,6 +9,10 @@ export interface ServiceContent {
   image: string;
   intro: string[];
   highlights: { title: string; desc: string }[];
+  /** Non-diagnostic prompts describing people who commonly explore this. */
+  considerations: string[];
+  /** Questions a patient can bring to their consultation with the clinic. */
+  questions: string[];
 }
 
 export const SERVICES: ServiceContent[] = [
@@ -28,6 +32,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Dental care',
     image: '/content-img/service-dental.png',
+    considerations: [
+      'You want to replace missing or damaged teeth, or improve the look of your smile.',
+      'You are comparing options such as implants, crowns, or veneers and want a clear plan.',
+      'You would like a written estimate to review before deciding to travel.',
+    ],
+    questions: [
+      'Which treatment options suit my case, and what are the trade-offs?',
+      'How many visits, and how long should I plan to stay in Turkey?',
+      'What materials are used, and what guarantee or warranty applies?',
+      'What does aftercare involve once I return home?',
+    ],
     intro: [
       'Turkey is one of the most established destinations for international patients seeking dental care. Truscares helps you understand your options and connect with carefully selected clinics for restorative and cosmetic dentistry - planned around a natural, healthy, long-lasting result.',
       'From a single crown to a full smile makeover, we help you review the proposed approach and an estimate before you travel, so you can make an informed decision with no pressure.',
@@ -67,6 +82,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Orthodontics',
     image: '/content-img/service-orthodontics.png',
+    considerations: [
+      'You want to straighten your teeth or correct your bite, as an adult or teen.',
+      'You are weighing clear aligners against braces for your situation.',
+      'You need a plan that works around remote check-ins and travel.',
+    ],
+    questions: [
+      'Am I a suitable candidate for aligners, braces, or another approach?',
+      'How long is the full treatment, and how are check-ins handled remotely?',
+      'How many in-person visits will I need in Turkey?',
+      'What happens if adjustments are needed after I return home?',
+    ],
     intro: [
       'Truscares connects international patients with clinics in Turkey offering modern orthodontic care for adults and teens. We help you understand which alignment options fit your goals, timeline, and lifestyle.',
       'Because orthodontics often spans several months, we help you plan around remote check-ins and coordinated visits so treatment fits your travel.',
@@ -103,6 +129,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Hair restoration',
     image: '/content-img/service-hair-transplant.png',
+    considerations: [
+      'You are considering hair restoration and want to understand realistic results.',
+      'You want a hairline and density plan suited to your age and goals.',
+      'You would like an initial assessment from photos before travelling.',
+    ],
+    questions: [
+      'Based on my photos, what result is realistic for my case?',
+      'Which technique is recommended, and how many grafts are planned?',
+      'How long is the visit, and what is the recovery timeline?',
+      'What aftercare and follow-up do you provide?',
+    ],
     intro: [
       'Turkey is a globally recognized destination for hair restoration. Truscares helps you connect with clinics using modern implantation techniques focused on natural density and hairline design - with guidance before, during, and after your visit.',
       'We help you share photos for an initial assessment and understand a realistic plan and estimate before you travel.',
@@ -139,6 +176,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Preventive health screening',
     image: '/content-img/service-health-checkups.png',
+    considerations: [
+      'You want a comprehensive picture of your health in a single visit.',
+      'You are due for screening and want organised diagnostics and specialist review.',
+      'You would like your results explained clearly to discuss with your own doctor.',
+    ],
+    questions: [
+      'What tests and screenings does the package include?',
+      'How long does the checkup take, and can it fit into one visit?',
+      'How and when will I receive my results and their explanation?',
+      'What follow-up is recommended based on the findings?',
+    ],
     intro: [
       'A full health checkup is a clear way to understand your health. Truscares helps international patients connect with clinics and hospitals in Turkey offering comprehensive screening packages, coordinated to fit a single visit.',
       'We help you understand what a package includes and what the results mean for your next steps, alongside your own doctor at home.',
@@ -175,6 +223,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Surgical care coordination',
     image: '/content-img/service-surgery.png',
+    considerations: [
+      'You have a planned procedure and want coordination with hospitals and specialists.',
+      'You want to understand the plan, timing, and logistics before travelling.',
+      'You need support arranging the details around your procedure and recovery.',
+    ],
+    questions: [
+      'Who will perform the procedure, and what is their experience with it?',
+      'What does the procedure involve, and what are the risks and recovery needs?',
+      'How long should I plan to stay for treatment and recovery?',
+      'What follow-up and support are available after I return home?',
+    ],
     intro: [
       'For planned surgical care, Truscares helps international patients connect with established hospitals and specialists in Turkey. We coordinate the steps around your procedure so your focus stays on your health.',
       'Every surgical decision is made by licensed medical professionals after appropriate assessment. Our role is to help you prepare, understand the plan, and stay supported throughout.',
@@ -214,6 +273,17 @@ export const SERVICES: ServiceContent[] = [
     ],
     serviceType: 'Aesthetic and wellness care',
     image: '/content-img/service-aesthetics.png',
+    considerations: [
+      'You are exploring skin, non-surgical, or wellness options during your visit.',
+      'You want considered options that fit alongside other treatment or recovery.',
+      'You would like to understand what is suitable before committing.',
+    ],
+    questions: [
+      'Which options are suitable for my goals and skin type?',
+      'What does each option involve, and is there any downtime?',
+      'How many sessions are needed, and over what timeframe?',
+      'What aftercare should I follow at home?',
+    ],
     intro: [
       'Truscares helps international patients explore considered aesthetic and wellness options in Turkey - supporting how you look and feel, alongside your wider treatment journey.',
       'We help you understand suitable, non-surgical and recovery-focused options and connect with clinics experienced in caring for patients from abroad.',

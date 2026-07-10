@@ -10,7 +10,7 @@ import ConnectingAirportsOutlinedIcon from '@mui/icons-material/ConnectingAirpor
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import { Section, SectionHeading } from './Section';
-import { brand } from '@/lib/theme';
+import { brand, interactiveCardSx } from '@/lib/theme';
 
 interface Item {
   icon: ReactNode;
@@ -42,7 +42,7 @@ const ITEMS: Item[] = [
   {
     icon: <ForumOutlinedIcon />,
     title: 'Multilingual communication',
-    desc: 'Clear conversations in a language you are comfortable with, at every step of the journey.',
+    desc: 'Conversations in a language you are comfortable with, from first enquiry to follow-up.',
   },
   {
     icon: <VolunteerActivismOutlinedIcon />,
@@ -58,15 +58,8 @@ export default function WhyTruscares() {
     <Section id="why-truscares">
       <SectionHeading
         eyebrow="Why Truscares"
-        title={
-          <>
-            Healthcare Services for{' '}
-            <Box component="span" sx={{ color: 'secondary.main' }}>
-              International Patients
-            </Box>
-          </>
-        }
-        subtitle="We built Truscares to remove the uncertainty from seeking treatment abroad - so every decision is informed, and every patient feels supported."
+        title="What Truscares does for you"
+        subtitle="Treatment in another country raises real questions: logistics, language, and knowing what to expect. We handle the coordination so your attention stays on the care itself."
       />
       <Box
         sx={{
@@ -81,10 +74,7 @@ export default function WhyTruscares() {
             sx={{
               height: '100%',
               backgroundColor: 'background.default',
-              '&:hover': {
-                transform: 'translateY(-5px)',
-                borderColor: alpha(brand.gold, 0.45),
-              },
+              ...interactiveCardSx(isDark),
             }}
           >
             <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>

@@ -4,7 +4,7 @@ import { Box, Button, Typography } from '@mui/material';
 import Stack from './ui/Stack';
 import { alpha, useTheme } from '@mui/material/styles';
 import { Section, SectionHeading } from './Section';
-import { brand } from '@/lib/theme';
+import { interactiveCardSx } from '@/lib/theme';
 import { CONTACT } from '@/lib/site';
 
 const STEPS = [
@@ -47,8 +47,8 @@ export default function HowItWorks() {
     <Section id="how-it-works" tinted>
       <SectionHeading
         eyebrow="How It Works"
-        title="How Truscares Supports Your Treatment Journey"
-        subtitle="Six clear steps - a simple, guided path from your first question to care, designed so you always know what comes next."
+        title="How Truscares supports your treatment"
+        subtitle="Six steps from your first question to care, so you always know what comes next."
       />
 
       <Box
@@ -58,7 +58,7 @@ export default function HowItWorks() {
           gap: { xs: 2.5, md: 3 },
         }}
       >
-        {STEPS.map((s, i) => (
+        {STEPS.map((s) => (
           <Box
             key={s.n}
             sx={{
@@ -70,35 +70,25 @@ export default function HowItWorks() {
               borderRadius: '24px',
               backgroundColor: 'background.paper',
               border: `1px solid ${theme.palette.divider}`,
-              transition: 'transform .28s ease, border-color .28s ease',
-              '&:hover': {
-                transform: 'translateY(-5px)',
-                borderColor: alpha(brand.gold, 0.5),
-              },
+              ...interactiveCardSx(isDark),
             }}
           >
-            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 2 }}>
-              <Typography
-                sx={{
-                  fontSize: '2rem',
-                  fontWeight: 750,
-                  lineHeight: 1,
-                  letterSpacing: '-0.03em',
-                  color: alpha(theme.palette.primary.main, isDark ? 0.9 : 0.85),
-                }}
-              >
-                {s.n}
-              </Typography>
-              <Box
-                sx={{
-                  flex: 1,
-                  height: 2,
-                  borderRadius: 2,
-                  background: `linear-gradient(90deg, ${alpha(brand.gold, 0.6)}, transparent)`,
-                  display: i === STEPS.length - 1 ? 'none' : 'block',
-                }}
-              />
-            </Stack>
+            <Box
+              sx={{
+                width: 40,
+                height: 40,
+                borderRadius: 2.5,
+                display: 'grid',
+                placeItems: 'center',
+                mb: 2,
+                fontSize: '1rem',
+                fontWeight: 700,
+                color: 'primary.main',
+                backgroundColor: alpha(theme.palette.primary.main, isDark ? 0.2 : 0.09),
+              }}
+            >
+              {s.n}
+            </Box>
             <Typography variant="h4" component="h3" sx={{ mb: 1, overflowWrap: 'anywhere' }}>
               {s.title}
             </Typography>

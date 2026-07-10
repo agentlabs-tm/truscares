@@ -6,6 +6,7 @@ import WhyTruscares from '@/components/WhyTruscares'
 import Team from '@/components/Team'
 import HowItWorks from '@/components/HowItWorks'
 import ClinicExperience from '@/components/ClinicExperience'
+import ClinicStandards from '@/components/ClinicStandards'
 import PatientJourney from '@/components/PatientJourney'
 import WhyTurkey from '@/components/WhyTurkey'
 import FAQ from '@/components/FAQ'
@@ -14,6 +15,7 @@ import Footer from '@/components/Footer'
 import FloatingWhatsapp from '@/components/FloatingWhatsapp'
 import JsonLd from '@/components/JsonLd'
 import { faqPageSchema } from '@/lib/schema'
+import { HOME_FAQS } from '@/lib/faqs'
 
 export default function Home() {
   return (
@@ -23,18 +25,19 @@ export default function Home() {
         <Hero />
         <TrustBar />
         <Treatments />
-        <WhyTruscares />
-        <Team />
         <HowItWorks />
+        <WhyTruscares />
         <ClinicExperience />
+        <ClinicStandards />
         <PatientJourney />
+        <Team />
         <WhyTurkey />
-        <FAQ />
+        <FAQ seeAll />
         <FinalCTA />
       </main>
       <Footer />
       <FloatingWhatsapp />
-      <JsonLd data={faqPageSchema()} />
+      <JsonLd data={faqPageSchema(HOME_FAQS)} />
     </>
   )
 }

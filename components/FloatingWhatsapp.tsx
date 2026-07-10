@@ -22,7 +22,7 @@ export default function FloatingWhatsapp() {
           event.preventDefault();
           openWhatsapp({ source: 'floating' });
         }}
-        aria-label="Chat with us on WhatsApp"
+        aria-label="Chat with us on WhatsApp — opens in a new tab"
         sx={{
           position: 'fixed',
           zIndex: 1150,

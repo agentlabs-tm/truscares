@@ -10,7 +10,7 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import Diversity1RoundedIcon from '@mui/icons-material/Diversity1Rounded';
 import { Section, SectionHeading } from './Section';
-import { brand } from '@/lib/theme';
+import { brand, interactiveCardSx } from '@/lib/theme';
 import { WHATSAPP_GREEN, WHATSAPP_GREEN_HOVER, treatmentMessage } from '@/lib/config/whatsapp';
 import WhatsappButton from './WhatsappButton';
 
@@ -87,11 +87,7 @@ function TreatmentCard({ t }: { t: Treatment }) {
     <Card
       sx={{
         height: '100%',
-        '&:hover': {
-          transform: 'translateY(-6px)',
-          borderColor: alpha(brand.gold, 0.5),
-          boxShadow: isDark ? '0 24px 50px rgba(0,0,0,.5)' : '0 24px 50px rgba(32,18,91,.12)',
-        },
+        ...interactiveCardSx(isDark),
       }}
     >
       <CardContent
@@ -177,7 +173,7 @@ export default function Treatments() {
     <Section id="treatments" tinted>
       <SectionHeading
         eyebrow="Treatments"
-        title="Dental, Hair, Checkup, and Surgical Treatment Options"
+        title="Dental, hair, checkup, and surgical treatment options"
         subtitle="From a single procedure to a complete treatment plan, we help international patients understand their options and connect with clinics in Turkey suited to their needs."
       />
       <FeatureImage
