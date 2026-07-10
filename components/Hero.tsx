@@ -122,7 +122,7 @@ export default function Hero() {
             }}
           >
             <Image
-              src="/content-img/Hero.png"
+              src="/content-img/Hero.webp"
               alt="A patient coordinator reviewing treatment options with an international patient at a clinic in Turkey"
               fill
               priority

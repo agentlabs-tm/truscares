@@ -67,7 +67,7 @@ export default function ClinicExperience() {
           }}
         >
           <Image
-            src="/content-img/ClinicExperience.png"
+            src="/content-img/ClinicExperience.webp"
             alt="A modern clinic interior in Turkey set up for patients travelling from abroad"
             fill
             sizes="(max-width: 900px) 100vw, 520px"

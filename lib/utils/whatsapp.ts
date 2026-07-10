@@ -1,5 +1,6 @@
 import { DEFAULT_MESSAGE } from '../config/whatsapp';
 import { CONTACT } from '../site';
+import { trackEvent } from '../analytics';
 
 const WA_BASE = 'https://wa.me';
 
@@ -27,12 +28,7 @@ export const buildWhatsappLink = (message: string = DEFAULT_MESSAGE): string => 
   return `${WA_BASE}/${number}?text=${text}`;
 };
 
-const trackWhatsappClick = (source: WhatsappSource): void => {
-  // eslint-disable-next-line no-console
-  console.log('[whatsapp] click', source);
-};
-
 export const openWhatsapp = ({ source, message }: OpenWhatsappOptions): void => {
-  trackWhatsappClick(source);
+  trackEvent('whatsapp_click', { source });
   window.open(buildWhatsappLink(message), '_blank', 'noopener,noreferrer');
 };

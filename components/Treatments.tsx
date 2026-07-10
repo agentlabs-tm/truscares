@@ -177,7 +177,7 @@ export default function Treatments() {
         subtitle="From a single procedure to a complete treatment plan, we help international patients understand their options and connect with clinics in Turkey suited to their needs."
       />
       <FeatureImage
-        src="/content-img/TreatmentCardsX6.png"
+        src="/content-img/TreatmentCardsX6.webp"
         alt="Dental, hair restoration, health checkup, and surgical treatment options in Turkey"
         sizes="(max-width: 1200px) 100vw, 1152px"
         sx={{ mb: { xs: 4, md: 6 } }}

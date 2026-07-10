@@ -19,9 +19,9 @@ export const SITE_KEYWORDS = [
   'medical travel Turkey',
 ];
 
-export const OG_IMAGE = '/content-img/SocialShare-OGImage.png';
-export const OG_IMAGE_WIDTH = 1731;
-export const OG_IMAGE_HEIGHT = 909;
+export const OG_IMAGE = '/content-img/SocialShare-OGImage.jpg';
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
 
 interface PageMetaInput {
   title: string;

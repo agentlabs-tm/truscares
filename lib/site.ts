@@ -1,4 +1,3 @@
-// TODO: replace with the real WhatsApp business number when available.
 export const CONTACT = {
   whatsappNumber: '+13468850056',
   email: 'info@truscares.com',

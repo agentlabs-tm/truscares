@@ -45,7 +45,7 @@ export default function WhyTurkey() {
         subtitle="Turkey is a well-established destination for medical travel, with private facilities, experienced providers, and infrastructure built around patients arriving from abroad."
       />
       <FeatureImage
-        src="/content-img/WhyTurkey.png"
+        src="/content-img/WhyTurkey.webp"
         alt="A modern private clinic in Turkey that treats patients travelling from abroad"
         ratio={{ xs: '16 / 10', md: '21 / 9' }}
         sizes="(max-width: 1200px) 100vw, 1152px"

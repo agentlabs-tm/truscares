@@ -179,6 +179,14 @@ export default function Footer() {
             >
               Terms
             </AppLink>
+            <AppLink
+              href="/accessibility"
+              underline="none"
+              variant="caption"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              Accessibility
+            </AppLink>
           </Stack>
         </Stack>
       </Container>

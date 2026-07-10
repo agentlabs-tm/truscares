@@ -57,7 +57,7 @@ export default function PatientJourney() {
       />
 
       <FeatureImage
-        src="/content-img/PatientJourneyCardsC3.png"
+        src="/content-img/PatientJourneyCardsC3.webp"
         alt="A patient's journey to Turkey: online consultation before arrival, coordinated care during the visit, and follow-up support back home"
         sizes="(max-width: 1200px) 100vw, 1152px"
         sx={{ mb: { xs: 4, md: 6 } }}

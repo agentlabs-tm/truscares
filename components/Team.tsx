@@ -24,7 +24,7 @@ export default function Team() {
         }}
       >
         <FeatureImage
-          src="/content-img/TeamCoordinators.png"
+          src="/content-img/TeamCoordinators.webp"
           alt="The Truscares patient coordination team supporting international patients"
           ratio="1 / 1"
           sizes="(max-width: 900px) 100vw, 480px"

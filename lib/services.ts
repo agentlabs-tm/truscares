@@ -31,7 +31,7 @@ export const SERVICES: ServiceContent[] = [
       'dentist Turkey international patients',
     ],
     serviceType: 'Dental care',
-    image: '/content-img/service-dental.png',
+    image: '/content-img/service-dental.webp',
     considerations: [
       'You want to replace missing or damaged teeth, or improve the look of your smile.',
       'You are comparing options such as implants, crowns, or veneers and want a clear plan.',
@@ -81,7 +81,7 @@ export const SERVICES: ServiceContent[] = [
       'Invisalign Turkey',
     ],
     serviceType: 'Orthodontics',
-    image: '/content-img/service-orthodontics.png',
+    image: '/content-img/service-orthodontics.webp',
     considerations: [
       'You want to straighten your teeth or correct your bite, as an adult or teen.',
       'You are weighing clear aligners against braces for your situation.',
@@ -128,7 +128,7 @@ export const SERVICES: ServiceContent[] = [
       'beard transplant Turkey',
     ],
     serviceType: 'Hair restoration',
-    image: '/content-img/service-hair-transplant.png',
+    image: '/content-img/service-hair-transplant.webp',
     considerations: [
       'You are considering hair restoration and want to understand realistic results.',
       'You want a hairline and density plan suited to your age and goals.',
@@ -175,7 +175,7 @@ export const SERVICES: ServiceContent[] = [
       'executive health checkup Turkey',
     ],
     serviceType: 'Preventive health screening',
-    image: '/content-img/service-health-checkups.png',
+    image: '/content-img/service-health-checkups.webp',
     considerations: [
       'You want a comprehensive picture of your health in a single visit.',
       'You are due for screening and want organised diagnostics and specialist review.',
@@ -222,7 +222,7 @@ export const SERVICES: ServiceContent[] = [
       'specialist surgery Turkey',
     ],
     serviceType: 'Surgical care coordination',
-    image: '/content-img/service-surgery.png',
+    image: '/content-img/service-surgery.webp',
     considerations: [
       'You have a planned procedure and want coordination with hospitals and specialists.',
       'You want to understand the plan, timing, and logistics before travelling.',
@@ -272,7 +272,7 @@ export const SERVICES: ServiceContent[] = [
       'medical aesthetics Turkey',
     ],
     serviceType: 'Aesthetic and wellness care',
-    image: '/content-img/service-aesthetics.png',
+    image: '/content-img/service-aesthetics.webp',
     considerations: [
       'You are exploring skin, non-surgical, or wellness options during your visit.',
       'You want considered options that fit alongside other treatment or recovery.',
