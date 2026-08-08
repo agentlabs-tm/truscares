@@ -27,3 +27,12 @@ dist-ssr
 /.next/
 /out/
 next-env.d.ts
+
+# Env: .env is committed on purpose - it holds only the NEXT_PUBLIC_ Web3Forms
+# key, which is public by design and inlined into the client bundle anyway.
+# Committing it means the Cloudflare Pages build always has it. Local overrides
+# (.env.local) stay out, as do any future secret-bearing env files.
+.env.local
+.env.*.local
+.env.production
+

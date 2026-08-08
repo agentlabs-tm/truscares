@@ -12,15 +12,33 @@ import type { NextConfig } from 'next';
  * SSG + Next. A strict nonce-based CSP is available by moving CSP into
  * `middleware.ts` and rendering routes dynamically. `style-src` keeps
  * `'unsafe-inline'` because MUI/Emotion injects inline styles.
+ *
+ * IMPORTANT: because `output: 'export'` is set below, `headers()` is NOT applied
+ * to the deployed site (`next build` warns about this). It only takes effect
+ * under `next dev`. Production headers live in `public/_headers`, which
+ * Cloudflare Pages reads - change both together.
  */
 const isDev = process.env.NODE_ENV !== 'production';
+
+// The contact form posts to Web3Forms with this key. It is NEXT_PUBLIC_, so it
+// is inlined at build time; if it is missing the form builds fine and then
+// fails for every visitor at runtime. Fail the build instead.
+if (!isDev && !process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY) {
+  throw new Error(
+    'NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not set - the contact form would silently fail. ' +
+      'Set it in .env (committed; the key is public by design) or in the Cloudflare Pages ' +
+      'build environment variables.',
+  );
+}
 
 // React/Next dev mode requires eval() (HMR, source-mapped stack traces) and
 // websocket HMR. Production uses neither, so those relaxations are dev-only.
 const scriptSrc = isDev
   ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
   : "script-src 'self' 'unsafe-inline'";
-const connectSrc = isDev ? "connect-src 'self' ws:" : "connect-src 'self'";
+const connectSrc = isDev
+  ? "connect-src 'self' ws: https://api.web3forms.com"
+  : "connect-src 'self' https://api.web3forms.com";
 
 const ContentSecurityPolicy = [
   "default-src 'self'",
