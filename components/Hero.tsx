@@ -7,6 +7,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { brand } from '@/lib/theme';
 import WhatsappButton from './WhatsappButton';
+import { useHashLink } from '@/lib/useHashLink';
 
 const TRUST = [
   'Carefully selected clinic network',
@@ -18,6 +19,7 @@ const TRUST = [
 export default function Hero() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
+  const hashLink = useHashLink();
 
   return (
     <Box
@@ -72,6 +74,7 @@ export default function Hero() {
                 variant="outlined"
                 size="large"
                 href="#treatments"
+                onClick={hashLink('#treatments')}
                 sx={{
                   borderColor: alpha(theme.palette.text.primary, 0.2),
                   color: 'text.primary',

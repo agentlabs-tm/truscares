@@ -6,6 +6,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { Section, SectionHeading } from './Section';
 import { interactiveCardSx } from '@/lib/theme';
 import { CONTACT } from '@/lib/site';
+import { useHashLink } from '@/lib/useHashLink';
 
 const STEPS = [
   {
@@ -43,6 +44,7 @@ const STEPS = [
 export default function HowItWorks() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
+  const hashLink = useHashLink();
   return (
     <Section id="how-it-works" tinted>
       <SectionHeading
@@ -100,7 +102,13 @@ export default function HowItWorks() {
       </Box>
 
       <Stack alignItems="center" sx={{ mt: 6 }}>
-        <Button variant="contained" color="primary" size="large" href={CONTACT.consultationHref}>
+        <Button
+          variant="contained"
+          color="primary"
+          size="large"
+          href={CONTACT.consultationHref}
+          onClick={hashLink(CONTACT.consultationHref)}
+        >
           Start Free Consultation
         </Button>
       </Stack>
