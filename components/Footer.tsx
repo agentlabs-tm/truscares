@@ -18,16 +18,16 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: 'Hair Restoration', href: '/hair-transplant' },
       { label: 'Health Checkups', href: '/health-checkups' },
       { label: 'Surgical Treatments', href: '/surgery' },
+      { label: 'Aesthetic & Wellness', href: '/aesthetics' },
     ],
   },
   {
-    heading: 'Patient Journey',
+    heading: 'Explore',
     links: [
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Before Arrival', href: '/#journey' },
-      { label: 'During Your Visit', href: '/#journey' },
-      { label: 'Aftercare', href: '/#journey' },
-      { label: 'FAQ', href: '/faq' },
+      { label: 'Clinic Standards', href: '/#standards' },
+      { label: 'Patient Journey', href: '/#journey' },
+      { label: 'Why Turkey', href: '/why-turkey' },
     ],
   },
   {
@@ -35,7 +35,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     links: [
       { label: 'Why Truscares', href: '/#why-truscares' },
       { label: 'Clinics', href: '/#clinics' },
-      { label: 'Why Turkey', href: '/why-turkey' },
+      { label: 'All Treatments', href: '/treatments' },
       { label: 'FAQ', href: '/faq' },
     ],
   },
@@ -66,8 +66,8 @@ export default function Footer() {
           <Box>
             <Logo />
             <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, maxWidth: 300 }}>
-              Truscares connects international patients with carefully selected clinics in Turkey -
-              with guidance before, during, and after care.
+              Truscares helps patients from abroad plan treatment in Turkey: choosing a clinic,
+              coordinating the trip, and staying in touch afterwards.
             </Typography>
           </Box>
 
@@ -113,7 +113,7 @@ export default function Footer() {
               {CONTACT.email}
             </Link>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              Istanbul, Türkiye
+              {CONTACT.location}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 600, mt: 1.5 }}>
               Questions?
@@ -178,6 +178,14 @@ export default function Footer() {
               sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
             >
               Terms
+            </AppLink>
+            <AppLink
+              href="/accessibility"
+              underline="none"
+              variant="caption"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              Accessibility
             </AppLink>
           </Stack>
         </Stack>

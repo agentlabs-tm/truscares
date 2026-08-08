@@ -4,7 +4,7 @@ import FinalCTA from './FinalCTA'
 import FloatingWhatsapp from './FloatingWhatsapp'
 import ServicePageView from './ServicePageView'
 import JsonLd from './JsonLd'
-import { serviceSchema } from '@/lib/schema'
+import { serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import type { ServiceContent } from '@/lib/services'
 
 export default function ServicePage({ service }: { service: ServiceContent }) {
@@ -17,7 +17,16 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
       </main>
       <Footer />
       <FloatingWhatsapp />
-      <JsonLd data={serviceSchema(service)} />
+      <JsonLd
+        data={[
+          serviceSchema(service),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Treatments', path: '/treatments' },
+            { name: service.name, path: service.path },
+          ]),
+        ]}
+      />
     </>
   )
 }

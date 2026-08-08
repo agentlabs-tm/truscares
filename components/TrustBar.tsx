@@ -11,22 +11,22 @@ import HealthAndSafetyRoundedIcon from '@mui/icons-material/HealthAndSafetyRound
 const ITEMS = [
   {
     icon: <PublicRoundedIcon />,
-    title: 'Patients from the USA, Europe & beyond',
-    caption: 'Global reach, local care',
+    title: 'Support for patients from abroad',
+    caption: 'USA, Europe, and beyond',
   },
   {
     icon: <LocalHospitalRoundedIcon />,
-    title: 'Carefully selected partner clinics',
+    title: 'Vetted partner clinics',
     caption: 'Quality before quantity',
   },
   {
     icon: <TranslateRoundedIcon />,
-    title: 'Multilingual guidance',
+    title: 'Multilingual coordination',
     caption: 'Clear communication throughout',
   },
   {
     icon: <HealthAndSafetyRoundedIcon />,
-    title: 'Treatment-first, travel-second',
+    title: 'Treatment first, travel second',
     caption: 'Your health leads every decision',
   },
 ]

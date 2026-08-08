@@ -1,9 +1,11 @@
 'use client'
 
+import { Fragment } from 'react'
 import { Box, Button, Container, Typography } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
 import NextLink from 'next/link'
 import Stack from './ui/Stack'
+import AppLink from './ui/AppLink'
 import WhatsappButton from './WhatsappButton'
 import { eyebrowColor } from './Section'
 import type { WhatsappSource } from '@/lib/utils/whatsapp'
@@ -13,12 +15,15 @@ export default function PageHero({
   title,
   intro = [],
   source,
+  breadcrumb,
   secondaryCta = { label: 'Explore Treatment Options', href: '/treatments' },
 }: {
   eyebrow?: string
   title: string
   intro?: string[]
   source: WhatsappSource
+  /** Visible breadcrumb trail; the last item is the current page. */
+  breadcrumb?: { name: string; href: string }[]
   secondaryCta?: { label: string; href: string } | null
 }) {
   const theme = useTheme()
@@ -34,6 +39,35 @@ export default function PageHero({
       }}
     >
       <Container>
+        {breadcrumb && breadcrumb.length > 0 && (
+          <Stack
+            component="nav"
+            aria-label="Breadcrumb"
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            sx={{ mb: 2.5, color: 'text.secondary', fontSize: '.85rem', flexWrap: 'wrap' }}
+          >
+            {breadcrumb.map((b, i) => (
+              <Fragment key={b.href}>
+                {i > 0 && (
+                  <Box component="span" aria-hidden>
+                    /
+                  </Box>
+                )}
+                {i < breadcrumb.length - 1 ? (
+                  <AppLink href={b.href} underline="hover" color="inherit">
+                    {b.name}
+                  </AppLink>
+                ) : (
+                  <Box component="span" aria-current="page" sx={{ color: 'text.primary' }}>
+                    {b.name}
+                  </Box>
+                )}
+              </Fragment>
+            ))}
+          </Stack>
+        )}
         {eyebrow && (
           <Typography variant="overline" sx={{ color: eyebrowColor, display: 'block' }}>
             {eyebrow}

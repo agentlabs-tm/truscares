@@ -15,6 +15,26 @@ import { brand } from '@/lib/theme';
 import { treatmentMessage } from '@/lib/config/whatsapp';
 import { SERVICES, type ServiceContent } from '@/lib/services';
 
+const PLANNING_STEPS: { title: string; desc: string }[] = [
+  { title: 'Share your goal', desc: 'Tell us what you are considering; we outline the options that fit.' },
+  { title: 'Send details', desc: 'Photos, documents, or reports help the clinic assess your case.' },
+  { title: 'Review a plan', desc: 'The clinic prepares a proposed plan and estimate for you to review.' },
+  { title: 'Confirm and schedule', desc: 'When you are ready, we coordinate dates, travel, and appointments.' },
+];
+
+const TRAVEL_NOTES: string[] = [
+  'Length of stay depends on the treatment and is confirmed in your plan.',
+  'Some treatments involve follow-up visits or remote check-ins.',
+  'We help coordinate airport transfers and accommodation near the clinic.',
+  'Passports, visas, and travel insurance remain the patient’s responsibility.',
+];
+
+const AFTERCARE_NOTES: string[] = [
+  'You receive recovery instructions from the treating clinic.',
+  'Truscares stays in touch for follow-up questions once you are home.',
+  'We help you keep your own doctor informed where useful.',
+];
+
 export default function ServicePageView({ service }: { service: ServiceContent }) {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
@@ -178,6 +198,148 @@ export default function ServicePageView({ service }: { service: ServiceContent }
               </CardContent>
             </Card>
           ))}
+        </Box>
+      </Section>
+
+      <Section tinted>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gap: { xs: 5, md: 8 },
+          }}
+        >
+          <Box>
+            <SectionHeading
+              align="left"
+              eyebrow="Is this for you"
+              title={`Who may consider ${service.name.toLowerCase()}`}
+              maxWidth={460}
+            />
+            <Stack spacing={2}>
+              {service.considerations.map((c) => (
+                <Stack key={c} direction="row" spacing={1.5} alignItems="flex-start">
+                  <CheckRoundedIcon
+                    sx={{ fontSize: 20, color: 'success.main', flexShrink: 0, mt: '2px' }}
+                  />
+                  <Typography variant="body1" sx={{ color: 'text.secondary' }}>
+                    {c}
+                  </Typography>
+                </Stack>
+              ))}
+            </Stack>
+          </Box>
+          <Box>
+            <SectionHeading
+              align="left"
+              eyebrow="The process"
+              title="How planning works"
+              maxWidth={460}
+            />
+            <Stack spacing={2.5}>
+              {PLANNING_STEPS.map((s, i) => (
+                <Stack key={s.title} direction="row" spacing={2} alignItems="flex-start">
+                  <Box
+                    sx={{
+                      width: 30,
+                      height: 30,
+                      borderRadius: '50%',
+                      flexShrink: 0,
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontSize: '.85rem',
+                      fontWeight: 700,
+                      color: 'primary.main',
+                      backgroundColor: alpha(theme.palette.primary.main, isDark ? 0.2 : 0.09),
+                    }}
+                  >
+                    {i + 1}
+                  </Box>
+                  <Box>
+                    <Typography sx={{ fontWeight: 600, mb: 0.25 }}>{s.title}</Typography>
+                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                      {s.desc}
+                    </Typography>
+                  </Box>
+                </Stack>
+              ))}
+            </Stack>
+          </Box>
+        </Box>
+      </Section>
+
+      <Section>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gap: { xs: 5, md: 8 },
+          }}
+        >
+          <Box>
+            <SectionHeading
+              align="left"
+              eyebrow="Come prepared"
+              title="Questions to ask your clinic"
+              subtitle="Bring these to your consultation so you can compare options with confidence."
+              maxWidth={460}
+            />
+            <Stack spacing={1.5}>
+              {service.questions.map((q) => (
+                <Box
+                  key={q}
+                  sx={{
+                    p: { xs: 2.25, md: 2.5 },
+                    borderRadius: 3,
+                    backgroundColor: 'background.default',
+                    border: `1px solid ${theme.palette.divider}`,
+                  }}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                    {q}
+                  </Typography>
+                </Box>
+              ))}
+            </Stack>
+          </Box>
+          <Box>
+            <SectionHeading
+              align="left"
+              eyebrow="Practicalities"
+              title="Travel and aftercare"
+              maxWidth={460}
+            />
+            <Typography variant="overline" sx={{ color: eyebrowColor, display: 'block', mb: 1 }}>
+              Planning your visit
+            </Typography>
+            <Stack spacing={1.25} sx={{ mb: 3 }}>
+              {TRAVEL_NOTES.map((t) => (
+                <Stack key={t} direction="row" spacing={1.25} alignItems="flex-start">
+                  <CheckRoundedIcon
+                    sx={{ fontSize: 18, color: 'secondary.main', flexShrink: 0, mt: '2px' }}
+                  />
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {t}
+                  </Typography>
+                </Stack>
+              ))}
+            </Stack>
+            <Typography variant="overline" sx={{ color: eyebrowColor, display: 'block', mb: 1 }}>
+              After you return home
+            </Typography>
+            <Stack spacing={1.25}>
+              {AFTERCARE_NOTES.map((t) => (
+                <Stack key={t} direction="row" spacing={1.25} alignItems="flex-start">
+                  <CheckRoundedIcon
+                    sx={{ fontSize: 18, color: 'secondary.main', flexShrink: 0, mt: '2px' }}
+                  />
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {t}
+                  </Typography>
+                </Stack>
+              ))}
+            </Stack>
+          </Box>
         </Box>
       </Section>
 

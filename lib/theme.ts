@@ -7,9 +7,23 @@ export const brand = {
   gold: '#D19311',
   goldSoft: '#F2B23C',
   goldTint: '#FBF1DA',
-  goldText: '#9A6A0C',
+  goldText: '#8C6008',
   green: '#2FA37C',
 };
+
+export const cardShadow = (isDark: boolean) =>
+  isDark ? '0 22px 48px rgba(0,0,0,.5)' : '0 22px 48px rgba(32,18,91,.12)';
+
+// The single interactive-card hover used across every card/tile grid, so lift,
+// border, and shadow stay identical site-wide instead of drifting per section.
+export const interactiveCardSx = (isDark: boolean) => ({
+  transition: 'transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease, border-color .28s ease',
+  '&:hover': {
+    transform: 'translateY(-4px)',
+    borderColor: alpha(brand.gold, isDark ? 0.5 : 0.45),
+    boxShadow: cardShadow(isDark),
+  },
+});
 
 const fontStack = [
   'var(--font-inter)',

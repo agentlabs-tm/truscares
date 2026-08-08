@@ -5,7 +5,14 @@ import FinalCTA from '@/components/FinalCTA';
 import FloatingWhatsapp from '@/components/FloatingWhatsapp';
 import PageHero from '@/components/PageHero';
 import Treatments from '@/components/Treatments';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
+
+const BREADCRUMB = [
+  { name: 'Home', path: '/' },
+  { name: 'Treatments', path: '/treatments' },
+];
 
 export const metadata: Metadata = pageMetadata({
   title: 'Treatments in Turkey | Dental, Hair, Checkups & Surgery | Truscares',
@@ -33,6 +40,7 @@ export default function TreatmentsPage() {
             'Explore the treatments below, then start a free consultation to find the right path for your health goals.',
           ]}
           source="treatments"
+          breadcrumb={BREADCRUMB.map((b) => ({ name: b.name, href: b.path }))}
           secondaryCta={{ label: 'Browse Treatments', href: '#treatments' }}
         />
         <Treatments />
@@ -40,6 +48,7 @@ export default function TreatmentsPage() {
       </main>
       <Footer />
       <FloatingWhatsapp />
+      <JsonLd data={breadcrumbSchema(BREADCRUMB)} />
     </>
   );
 }
