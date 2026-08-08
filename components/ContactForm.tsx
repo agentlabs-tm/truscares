@@ -75,7 +75,9 @@ export default function ContactForm({
     if (!value) return;
     setErrors((prev) => ({
       ...prev,
-      email: EMAIL_RE.test(value) ? undefined : 'Please enter a valid email address.',
+      email: EMAIL_RE.test(value)
+        ? undefined
+        : 'Please enter a valid email address, or leave this blank.',
     }));
   };
 
@@ -86,10 +88,12 @@ export default function ContactForm({
 
     const next: FieldErrors = {};
     if (!name.trim()) next.name = 'Please enter your full name.';
-    if (!EMAIL_RE.test(email.trim())) next.email = 'Please enter a valid email address.';
-    // Phone stays optional, but a partial number is worse than none.
-    if (phone && phoneDigits(phone).length < MIN_PHONE_DIGITS) {
-      next.phone = 'Please enter a valid phone number, or leave this blank.';
+    if (phoneDigits(phone).length < MIN_PHONE_DIGITS) {
+      next.phone = 'Please enter a valid phone number, with country code.';
+    }
+    // Email stays optional, but a half-typed address is worse than none.
+    if (email.trim() && !EMAIL_RE.test(email.trim())) {
+      next.email = 'Please enter a valid email address, or leave this blank.';
     }
     if (!service) next.service = 'Please choose a treatment type.';
     if (!message.trim()) next.message = 'Please tell us a little about your enquiry.';
@@ -163,8 +167,30 @@ export default function ContactForm({
           />
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2.5}>
             <TextField
+              name="phone"
+              label="Phone number"
+              type="tel"
+              value={phone}
+              onChange={(e) => {
+                setPhone(formatPhone(e.target.value));
+                if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                clearBanner();
+              }}
+              // Seed the '+' on focus so the country code is the obvious next
+              // keystroke; drop it again on blur if nothing was typed, so an
+              // untouched field submits empty rather than as "+".
+              onFocus={() => setPhone((p) => (p ? p : '+'))}
+              onBlur={() => setPhone((p) => (p === '+' ? '' : p))}
+              required
+              error={!!errors.phone}
+              helperText={errors.phone ?? 'Digits only, with country code.'}
+              autoComplete="tel"
+              inputMode="tel"
+              fullWidth
+            />
+            <TextField
               name="email"
-              label="Email"
+              label="Email (optional)"
               type="email"
               value={email}
               onChange={(e) => {
@@ -176,32 +202,10 @@ export default function ContactForm({
                 clearBanner();
               }}
               onBlur={handleEmailBlur}
-              required
               error={!!errors.email}
               helperText={errors.email}
               autoComplete="email"
               inputMode="email"
-              fullWidth
-            />
-            <TextField
-              name="phone"
-              label="Phone number (optional)"
-              type="tel"
-              value={phone}
-              onChange={(e) => {
-                setPhone(formatPhone(e.target.value));
-                if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
-                clearBanner();
-              }}
-              // Seed the '+' on focus so the country code is the obvious next
-              // keystroke; drop it again on blur if nothing was typed, so an
-              // untouched optional field submits empty rather than as "+".
-              onFocus={() => setPhone((p) => (p ? p : '+'))}
-              onBlur={() => setPhone((p) => (p === '+' ? '' : p))}
-              error={!!errors.phone}
-              helperText={errors.phone ?? 'Digits only, with country code.'}
-              autoComplete="tel"
-              inputMode="tel"
               fullWidth
             />
           </Stack>
@@ -289,7 +293,7 @@ export default function ContactForm({
               role="status"
               sx={{ color: 'success.main', textAlign: { xs: 'center', sm: 'right' } }}
             >
-              Thanks - your enquiry has been sent. We’ll reply to your email soon.
+              Thanks - your enquiry has been sent. We’ll be in touch soon.
             </Typography>
           )}
           {status === 'error' && (
