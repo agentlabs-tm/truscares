@@ -105,6 +105,14 @@ export default function Footer() {
               Contact
             </Typography>
             <Link
+              href={CONTACT.phoneHref}
+              underline="none"
+              variant="body2"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'secondary.main' } }}
+            >
+              {CONTACT.phone}
+            </Link>
+            <Link
               href={`mailto:${CONTACT.email}`}
               underline="none"
               variant="body2"
