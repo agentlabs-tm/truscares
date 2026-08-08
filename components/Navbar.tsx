@@ -1,9 +1,8 @@
-'use client'
+'use client';
 
-import { useContext, useEffect, useState } from 'react'
-import NextLink from 'next/link'
-import { usePathname } from 'next/navigation'
-import Stack from './ui/Stack'
+import { useContext, useEffect, useState } from 'react';
+import NextLink from 'next/link';
+import Stack from './ui/Stack';
 import {
   AppBar,
   Box,
@@ -15,40 +14,35 @@ import {
   Toolbar,
   Tooltip,
   useScrollTrigger,
-} from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import MenuRoundedIcon from '@mui/icons-material/MenuRounded'
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
-import LightModeRoundedIcon from '@mui/icons-material/LightModeRounded'
-import DarkModeRoundedIcon from '@mui/icons-material/DarkModeRounded'
-import Logo from './Logo'
-import { NAV_LINKS, CONTACT } from '@/lib/site'
-import { ColorModeContext } from '@/lib/ColorModeContext'
+} from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import LightModeRoundedIcon from '@mui/icons-material/LightModeRounded';
+import DarkModeRoundedIcon from '@mui/icons-material/DarkModeRounded';
+import Logo from './Logo';
+import { NAV_LINKS, CONTACT } from '@/lib/site';
+import { ColorModeContext } from '@/lib/ColorModeContext';
+import { useHashLink } from '@/lib/useHashLink';
 
 export default function Navbar() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
-  const { toggle } = useContext(ColorModeContext)
-  const [open, setOpen] = useState(false)
-  const pathname = usePathname()
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+  const { toggle } = useContext(ColorModeContext);
+  const [open, setOpen] = useState(false);
+  const hashLink = useHashLink();
 
-  const isActive = (href: string) => {
-    const base = href.split('#')[0]
-    if (!base || base === '/') return false
-    return pathname === base || pathname.startsWith(`${base}/`)
-  }
-
-  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 20 })
+  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 20 });
 
   useEffect(() => {
-    if (open) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
+    if (open) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
     return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+      document.body.style.overflow = '';
+    };
+  }, [open]);
 
-  const bg = isDark ? '10,11,20' : '255,255,255'
+  const bg = isDark ? '10,11,20' : '255,255,255';
 
   return (
     <>
@@ -57,9 +51,7 @@ export default function Navbar() {
         elevation={0}
         sx={{
           top: 0,
-          backgroundColor: scrolled
-            ? `rgba(${bg}, ${isDark ? 0.7 : 0.72})`
-            : `rgba(${bg}, 0)`,
+          backgroundColor: scrolled ? `rgba(${bg}, ${isDark ? 0.7 : 0.72})` : `rgba(${bg}, 0)`,
           backdropFilter: scrolled ? 'saturate(180%) blur(20px)' : 'none',
           WebkitBackdropFilter: scrolled ? 'saturate(180%) blur(20px)' : 'none',
           borderBottom: `1px solid ${scrolled ? theme.palette.divider : 'transparent'}`,
@@ -77,28 +69,25 @@ export default function Navbar() {
               spacing={0.5}
               sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}
             >
-              {NAV_LINKS.map((link) => {
-                const active = isActive(link.href)
-                return (
-                  <Button
-                    key={link.href}
-                    component={NextLink}
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    sx={{
-                      color: active ? 'text.primary' : 'text.secondary',
-                      fontWeight: active ? 650 : 550,
-                      px: 1.5,
-                      '&:hover': {
-                        color: 'text.primary',
-                        backgroundColor: alpha(theme.palette.text.primary, 0.05),
-                      },
-                    }}
-                  >
-                    {link.label}
-                  </Button>
-                )
-              })}
+              {NAV_LINKS.map((link) => (
+                <Button
+                  key={link.href}
+                  component={NextLink}
+                  href={link.href}
+                  onClick={hashLink(link.href)}
+                  sx={{
+                    color: 'text.secondary',
+                    fontWeight: 550,
+                    px: 1.5,
+                    '&:hover': {
+                      color: 'text.primary',
+                      backgroundColor: alpha(theme.palette.text.primary, 0.05),
+                    },
+                  }}
+                >
+                  {link.label}
+                </Button>
+              ))}
             </Stack>
 
             <Tooltip title={isDark ? 'Light mode' : 'Dark mode'}>
@@ -120,6 +109,7 @@ export default function Navbar() {
               color="primary"
               component={NextLink}
               href={CONTACT.consultationHref}
+              onClick={hashLink(CONTACT.consultationHref)}
               sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
             >
               Start Free Consultation
@@ -160,32 +150,28 @@ export default function Navbar() {
         </Stack>
         <Divider sx={{ mb: 1 }} />
         <Stack spacing={0.5} sx={{ mt: 1 }}>
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link.href)
-            return (
-              <Button
-                key={link.href}
-                component={NextLink}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                fullWidth
-                aria-current={active ? 'page' : undefined}
-                sx={{
-                  justifyContent: 'flex-start',
-                  py: 1.75,
-                  px: 2,
-                  fontSize: '1.1rem',
-                  fontWeight: 600,
-                  color: active ? 'secondary.main' : 'text.primary',
-                  backgroundColor: active
-                    ? alpha(theme.palette.secondary.main, isDark ? 0.14 : 0.1)
-                    : 'transparent',
-                }}
-              >
-                {link.label}
-              </Button>
-            )
-          })}
+          {NAV_LINKS.map((link) => (
+            <Button
+              key={link.href}
+              component={NextLink}
+              href={link.href}
+              onClick={(e) => {
+                hashLink(link.href)?.(e);
+                setOpen(false);
+              }}
+              fullWidth
+              sx={{
+                justifyContent: 'flex-start',
+                py: 1.75,
+                px: 2,
+                fontSize: '1.1rem',
+                fontWeight: 600,
+                color: 'text.primary',
+              }}
+            >
+              {link.label}
+            </Button>
+          ))}
         </Stack>
         <Button
           variant="contained"
@@ -194,12 +180,15 @@ export default function Navbar() {
           fullWidth
           component={NextLink}
           href={CONTACT.consultationHref}
-          onClick={() => setOpen(false)}
+          onClick={(e) => {
+            hashLink(CONTACT.consultationHref)?.(e);
+            setOpen(false);
+          }}
           sx={{ mt: 3 }}
         >
           Start Free Consultation
         </Button>
       </Drawer>
     </>
-  )
+  );
 }
