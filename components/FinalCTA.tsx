@@ -12,9 +12,8 @@ export default function FinalCTA() {
   const isDark = theme.palette.mode === 'dark'
   return (
     <Box
-      id="consultation"
       component="section"
-      sx={{ py: { xs: 6, md: 9 }, backgroundColor: 'background.paper', scrollMarginTop: 80 }}
+      sx={{ py: { xs: 6, md: 9 }, backgroundColor: 'background.paper' }}
     >
       <Container>
         <Box

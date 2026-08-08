@@ -9,6 +9,7 @@ import ClinicExperience from '@/components/ClinicExperience'
 import PatientJourney from '@/components/PatientJourney'
 import WhyTurkey from '@/components/WhyTurkey'
 import FAQ from '@/components/FAQ'
+import ContactForm from '@/components/ContactForm'
 import FinalCTA from '@/components/FinalCTA'
 import Footer from '@/components/Footer'
 import FloatingWhatsapp from '@/components/FloatingWhatsapp'
@@ -30,6 +31,7 @@ export default function Home() {
         <PatientJourney />
         <WhyTurkey />
         <FAQ />
+        <ContactForm />
         <FinalCTA />
       </main>
       <Footer />
